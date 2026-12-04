@@ -469,3 +469,20 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
 .extra-note p {
   margin: 0 0 10px;
 }
+
+/* ---------- 15. Filmpje ---------- */
+
+/* Kader rond het filmpje: breedbeeld, schaalt mee met de breedte */
+.video {
+  aspect-ratio: 16 / 9;
+  margin: 10px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;      /* zwarte balken als het filmpje een andere verhouding heeft */
+}
+
+.video video {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

@@ -20,12 +20,40 @@
     <h1>Frequentie</h1>
   </header>
 
-  <!-- 1. Example / predict -->
+
+
+    <!-- 1. Observe: hearing test, the tone rises in frequency -->
   <section class="block">
-    <h2>Denk eerst na</h2>
-    <p>Op een festival speelt een nummer van <b>120 BPM</b>: 120 beats per minuut. Je hart klopt in rust zo'n 60 keer per minuut.</p>
-    <p class="predict">Voorspel: hoeveel beats is 120 BPM per seconde?</p>
+    <h2>Luister en ontdek</h2>
+    <p>Zet je oortjes in en zet het volume <b>niet te luid</b>. Start het filmpje. Je hoort een toon die steeds verandert, en onderaan zie je een getal in <b>Hz</b>.</p>
+    <p>Pauzeer zodra je de toon niet meer hoort, en noteer het getal.</p>
+    <div class="video">
+      <video src="media/frequentie.mp4" controls playsinline preload="metadata"></video>
+    </div>
+    <p class="warning">Let op: dit is <b>geen echte gehoortest</b>. Het resultaat hangt af van je oortjes, je volume en je computer. Hoor je de toon vroeger niet meer dan je buur? Dan zegt dat niets over je gehoor.</p>
+    <p class="predict">Wat gebeurt er met de toon als het getal in Hz groter wordt? Wat denk je dat dat getal betekent?</p>
   </section>
+
+    <!-- Bridge: from the hearing test to the mass-spring system -->
+  <section class="block">
+    <h2>Wat betekent dat getal in Hz?</h2>
+    <p>Elk geluid ontstaat doordat iets <b>trilt</b>. Het getal in <b>Hz</b> zegt <b>hoe vaak per seconde</b> dat gebeurt. Bij 4670 Hz is dat 4670 keer per seconde: veel te snel om te zien, maar je hoort het wel. Hoe meer trillingen per seconde, hoe <b>hoger</b> de toon.</p>
+    <p>Een massa aan een veer trilt veel <b>trager</b>. Kijk naar de drie massa's in het filmpje: ze trillen allemaal, maar niet even vaak.</p>
+    <div class="video">
+      <video src="media/massas_veren.mp4" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="question" data-type="choice" data-correct="a">
+      <p class="q">Kijk 10 seconden naar het filmpje. Welke massa maakt de meeste trillingen, en heeft dus de grootste frequentie?</p>
+      <div class="options">
+        <button type="button" data-value="a" data-feedback="Juist! De lichtste massa (links) gaat het vaakst op en neer. Meer trillingen per seconde = een grotere frequentie.">De lichte massa links</button>
+        <button type="button" data-value="b" data-feedback="Niet juist. Tel eens hoe vaak de middelste op en neer gaat, en vergelijk met de linkse. Welke gaat het vaakst?">De middelste massa</button>
+        <button type="button" data-value="c" data-feedback="Niet juist. De zware massa rechts beweegt het traagst: ze maakt het minst trillingen per seconde, dus haar frequentie is het kleinst.">De zware massa rechts</button>
+        <button type="button" data-value="d" data-feedback="Niet juist. Ze trillen wel allemaal, maar niet even vaak. Kijk naar de linkse en de rechtse: welke gaat sneller op en neer?">Ze trillen allemaal even vaak</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+      
 
   <!-- 2. Mini interaction -->
   <section class="block">
