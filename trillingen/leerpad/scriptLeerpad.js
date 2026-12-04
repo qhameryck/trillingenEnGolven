@@ -445,6 +445,11 @@ function checkAllSolved(){
   if (!allSolved) return;
   document.querySelector('.done').hidden = false;
   try { localStorage.setItem('leerpad-stap-' + step, 'done'); } catch (e) { /* storage not available: no problem */ }
+
+  // last step (eindcheck) solved: unlock the simulations (same key as in ../scriptUnlock.js)
+  if (step === steps) {
+    try { localStorage.setItem('leerpad-voltooid', 'ja'); } catch (e) { /* storage not available: no problem */ }
+  }
 }
 
 // ============================================================================================================================================

@@ -12,13 +12,20 @@
 <div class="wrap">
 
   <!-- Navigation and progress -->
-  <a class="back" href="../trillingen.html">← Terug naar Trillingen</a>
+  <a class="back" href="../trillingen.html">← Terug naar het hoofdmenu</a>
   <div class="progress" aria-label="Voortgang leerpad"><div class="progress-bar"></div></div>
 
   <header>
-    <p class="step-label">Stap 7 van 8</p>
+        <p class="step-label">Stap 7 van 8 <span class="badge-extra">Uitbreiding</span></p>
     <h1>De hoekfrequentie ω</h1>
   </header>
+
+
+  <!-- Extension: not needed for the eindcheck -->
+  <section class="block extra-note">
+    <p><b>Dit is een uitbreiding.</b> Je hebt deze stap niet nodig voor de eindcheck. Wil je weten waar de formule vandaan komt? Lees dan verder. Anders mag je meteen naar de eindcheck.</p>
+    <a class="btn" href="stap8-eindcheck.html">Sla over: naar de eindcheck →</a>
+  </section>
 
   <!-- 1. Example / predict -->
   <section class="block">
@@ -39,6 +46,11 @@
   <!-- 3. Definition -->
   <section class="block definition">
     <h2>De formule in 4 kleine stappen</h2>
+
+     <p class="formula-bar" data-focus="pi T">
+      <span data-part="y">y(t)</span> = <span data-part="A">A</span> · <span data-part="sin">sin</span>(<span data-part="pi">2π</span> · <span data-part="t">t</span> / <span data-part="T">T</span>)
+    </p>
+
     <p>De uitwijking van een trilling kan je schrijven als <b>y(t) = A · sin(2π · t / T)</b>, dit is hetzelfde als schrijven <b>y(t) = A · sin(ω · t)</b>.</p>
     <p> <b>Geen paniek:</b> je hoeft er niet mee te rekenen. We bekijken rustig waar elk stukje vandaan komt.</p>
   </section>

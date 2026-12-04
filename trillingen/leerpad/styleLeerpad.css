@@ -393,3 +393,79 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
     height: 260px;
   }
 }
+
+
+
+
+/* ---------- 13. Formulebalk in de uitleg ---------- */
+/* Op elke stap dezelfde formule; data-focus zegt welke delen omcirkeld worden,
+   bv. data-focus="A" of data-focus="y t" (meerdere delen: spatie ertussen) */
+
+.formula-bar {
+  font-family: var(--mono);
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 10px;
+  margin: 0 0 12px;
+  overflow-x: auto;      /* op smalle schermen horizontaal scrollen */
+  white-space: nowrap;   /* formule niet afbreken */
+}
+
+/* Elk deel van de formule: ruimte voor de cirkel */
+.formula-bar [data-part] {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 2px solid transparent;
+  border-radius: 999px;  /* ovaal */
+  color: var(--muted);
+}
+
+/* Het deel dat op deze stap besproken wordt: omcirkeld en in de kleur van het begrip */
+.formula-bar[data-focus~="y"]   [data-part="y"],
+.formula-bar[data-focus~="A"]   [data-part="A"],
+.formula-bar[data-focus~="t"]   [data-part="t"],
+.formula-bar[data-focus~="T"]   [data-part="T"],
+.formula-bar[data-focus~="sin"] [data-part="sin"],
+.formula-bar[data-focus~="w"]   [data-part="w"],
+.formula-bar[data-focus~="pi"]  [data-part="pi"] {
+  border-color: var(--help);
+  color: var(--help);
+  font-weight: 700;
+  background: #e8f6f0;   /* heel licht groen */
+}
+
+/* Kleine uitleg onder de formule */
+.formula-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: -4px 0 12px;
+}
+
+/* ---------- 14. Uitbreiding (stap 7) ---------- */
+
+/* Label "Uitbreiding" naast het stapnummer */
+.badge-extra {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--trace);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* Melding bovenaan: blauwe rand in plaats van de gewone */
+.extra-note {
+  border-left: 5px solid var(--trace);
+  background: #eef4fd;
+}
+
+.extra-note p {
+  margin: 0 0 10px;
+}

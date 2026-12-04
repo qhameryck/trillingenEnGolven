@@ -6,33 +6,48 @@
   <title>Trillingen</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="../mainPage.css">
+  <script src="scriptUnlock.js" defer></script>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="../index.html">← Terug naar overzicht</a>
   <header>
     <h1>Trillingen</h1>
-    <p class="sub">Kies een simulatie. Elke simulatie toont een beweging uit het dagelijks leven naast de bijhorende grafiek.</p>
+    <p class="sub">Start met het leerpad. Daarna kan je met de simulaties zelf ontdekken hoe trillingen werken.</p>
   </header>
 
-  <div class="cards">
-    <a class="card" href="massaVeerSysteem/massaVeerSysteem.html">
-      <h3>Massa-veersysteem</h3>
-      <p>Een massa aan een veer gaat op en neer. Verander de amplitude en de periode.</p>
-    </a>
-    <a class="card" href="schommelschip-simulatie/schommelschip.html">
-      <h3>Schommelschip op de kermis</h3>
-      <p>Het schip schommelt heen en weer. Verander de maximale hoek en de periode.</p>
-    </a>
-    <a class="card" href="luidspreker-simulatie/luidspreker.html">
-      <h3>Membraan van een luidspreker</h3>
-      <p>Het membraan van een luidspreker trilt. Verander de amplitude en de periode.</p>
-    </a>
-    <a class="card" href="leerpad/stap1-trilling.html">
+  <div class="LeerpadCards">
+    <a class="card" href="leerpad/Intro/Intro-massaVeerSysteem.html">
       <h3>Leerpad</h3>
-      <p>Leerpad voor de leerlingen.</p>
+      <p>Ontdek stap voor stap hoe een trilling werkt en hoe je ze beschrijft.</p>
     </a>
   </div>
+
+
+
+  <header>
+    <h2>Simulaties</h2>
+    <p class="sub">Toepassen van wat je hebt geleerd op trillingen uit het dagelijks leven</p>
+  </header>
+    <!-- data-locked: grey and not clickable until the learning path is finished (see scriptUnlock.js) -->
+  <div class="cards">
+    <a class="card" data-locked href="massaVeerSysteem/massaVeerSysteem.html">
+      <h3>Massa-veersysteem</h3>
+      <p>Een massa aan een veer gaat op en neer. Verander de amplitude en de periode.</p>
+      <p class="lock-note">🔒 Vrij na het leerpad</p>
+    </a>
+    <a class="card" data-locked href="schommelschip-simulatie/schommelschip.html">
+      <h3>Schommelschip op de kermis</h3>
+      <p>Het schip schommelt heen en weer. Verander de maximale hoek en de periode.</p>
+      <p class="lock-note">🔒 Vrij na het leerpad</p>
+    </a>
+    <a class="card" data-locked href="luidspreker-simulatie/luidspreker.html">
+      <h3>Membraan van een luidspreker</h3>
+      <p>Het membraan van een luidspreker trilt. Verander de amplitude en de periode.</p>
+      <p class="lock-note">🔒 Vrij na het leerpad</p>
+    </a>
+  </div>
+
 </div>
 </body>
 </html>

@@ -131,3 +131,49 @@ h2 {
 .back:hover {
   color: var(--fg);
 }
+
+
+/* ---------- 8. Leerpadkaart ---------- */
+/* Opvallende kaart bovenaan: hier starten de leerlingen */
+.LeerpadCards .card {
+  background: #fdf0e9;
+  border-color: #f3c7ae;
+  border-left: 8px solid var(--accent);
+  padding: 18px 20px;
+}
+
+.LeerpadCards .card h3 { 
+  font-size: 1.3rem; 
+  color: #b84a17; 
+}
+
+
+.LeerpadCards .card p  { 
+  color: var(--fg);
+
+}
+
+.LeerpadCards .card:hover {
+  filter: brightness(1.08);  /* iets lichter bij hover */
+}
+
+
+
+/* ---------- 9. Kaartje op slot (tot het leerpad af is) ---------- */
+/* De klasse "locked" wordt toegevoegd door trillingen/scriptUnlock.js */
+
+.card .lock-note {
+  display: none;
+}
+
+.card.locked {
+  border-left-color: var(--line);
+  opacity: 0.6;
+  pointer-events: none;   /* niet klikbaar */
+}
+
+.card.locked .lock-note {
+  display: block;
+  margin-top: 6px;
+  font-weight: 700;
+}
