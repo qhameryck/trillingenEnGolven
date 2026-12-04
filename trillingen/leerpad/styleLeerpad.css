@@ -486,3 +486,14 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   height: 100%;
   display: block;
 }
+
+/* Bronvermelding onder een filmpje */
+.source {
+  margin: 4px 0 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.source a {
+  color: inherit;
+}
