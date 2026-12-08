@@ -161,6 +161,7 @@ function startMini(canvas){
  
   function draw(){
     const W = canvas.clientWidth, H = canvas.clientHeight, c = colours();
+    if (W === 0 || H === 0) return;                      // canvas hidden (e.g. behind the prediction): nothing to draw yet
     ctx.clearRect(0,0,W,H);
  
     const devW = Math.max(100, Math.min(180, W*0.24));
@@ -677,10 +678,10 @@ if (predictBox) {
 }
  
  
-
-
+ 
+ 
 // Question first: a question with data-gate must be answered correctly before the rest of the step appears ===========================
-
+ 
 const gateQuestion = document.querySelector('.question[data-gate]');
 const gateRest = [];                                      // everything after the section with the gate question
 if (gateQuestion) {
@@ -691,9 +692,10 @@ if (gateQuestion) {
   try { passed = localStorage.getItem('leerpad-poort-' + step); } catch (e) { /* storage not available */ }
   if (!passed) gateRest.forEach(r => r.hidden = true);
 }
-
+ 
 function openGate(){
   try { localStorage.setItem('leerpad-poort-' + step, 'true'); } catch (e) { /* storage not available: no problem */ }
   gateRest.forEach(r => r.hidden = false);
   window.dispatchEvent(new Event('resize'));              // canvases were hidden (size 0): let them redraw at their real size
 }
+ 

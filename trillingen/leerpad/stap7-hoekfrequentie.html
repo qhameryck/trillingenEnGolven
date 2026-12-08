@@ -30,66 +30,74 @@
   <!-- 1. Example / predict -->
   <section class="block">
     <h2>Denk eerst na</h2>
-    <p>Een trilling herhaalt zich telkens na één periode T. Dat lijkt op iets wat rondgaat: een wiel, de wijzer van een klok, een draaimolen. Na één volle toer begint alles opnieuw.</p>
-    <p class="predict">Voorspel: als een punt ronddraait op een cirkel en je kijkt enkel naar hoe hoog het zit, welke grafiek krijg je dan?</p>
+    <p>De cyclus van een trilling herhaalt zich telkens na een tijdsduur die gelijk is aan de periode T. Het woord <b>cyclus</b> doet je misschien aan nog iets denken dat steeds opnieuw rondgaat: een wiel, de wijzer van een klok, een draaimolen ...</p>
+    <p>Stel je nu voor dat we een <b>oranje bol</b> op je fietsband plaatsen. Je laat het fietswiel rond zijn as draaien en je let alleen op de <b>verticale positie</b> van de oranje bol.</p>
+    <p class="predict">Voorspel: wat zie je? Als je de verticale positie (hoe hoog de oranje bol zich op elk moment bevindt) uitzet in een grafiek, welke vorm krijg je dan?</p>
+    <div class="predict-answer">
+      <label for="voorspelling">Schrijf je voorspelling op (minstens één volledige zin):</label>
+      <textarea id="voorspelling" rows="3" placeholder="Ik denk dat de grafiek..."></textarea>
+      <button type="button" class="primary">Leg mijn voorspelling vast</button>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
   </section>
 
-  <!-- 2. Mini interaction -->
+  <!-- 2. Video: rotating disc and mass-spring side by side -->
   <section class="block">
-    <h2>Probeer het zelf</h2>
+    <h2>Kijk en ontdek</h2>
+    <p class="look">Klopt je voorspelling? Bekijk nu onderstaande video.</p>
+    <div class="video">
+      <video src="media/Circular%20Motion%20vs%20Mass%20on%20Spring.mp4" controls playsinline preload="metadata"></video>
+    </div>
+    <p class="source">Bron: <a href="https://www.youtube.com/watch?v=ZlleypTKfGY" target="_blank" rel="noopener">Circular Motion vs Mass on Spring</a>, Harvard Natural Sciences Lecture Demonstrations, YouTube. Geraadpleegd op 8 december 2026.</p>
+    <p>Je ziet een witte bol ronddraaien op een schijf, en daarnaast een bol aan een veer op en neer trillen. Op het scherm rechts zie je de <b>schaduw</b> van beide voorwerpen: ze maken precies dezelfde beweging.</p>
+
+    <!-- Mini animation: point on a circle with its height as a graph -->
     <div class="stage"><canvas class="mini" data-highlight="cirkel" data-a="5" data-t="4" aria-label="Een punt dat ronddraait op een cirkel, met zijn hoogte als grafiek"></canvas></div>
     <div class="buttons">
       <button id="play" class="primary" type="button">Pauze</button>
     </div>
+    <p>Links zie je dat er voor elke positie van de bol op onze trillingsgrafiek een <b>hoek</b> op de cirkel kan worden aangegeven. Die hoek staat erbij in <b>radialen</b> en in <b>graden (°)</b>.</p>
   </section>
 
   <!-- 3. Definition -->
   <section class="block definition">
-    <h2>De formule in 4 kleine stappen</h2>
+    <h2>Een andere schrijfwijze: de hoekfrequentie ω</h2>
 
-     <p class="formula-bar" data-focus="pi T">
+    <p class="formula-bar" data-focus="pi T">
       <span data-part="y">y(t)</span> = <span data-part="A">A</span> · <span data-part="sin">sin</span>(<span data-part="pi">2π</span> · <span data-part="t">t</span> / <span data-part="T">T</span>)
     </p>
 
-    <p>De uitwijking van een trilling kan je schrijven als <b>y(t) = A · sin(2π · t / T)</b>, dit is hetzelfde als schrijven <b>y(t) = A · sin(ω · t)</b>.</p>
-    <p> <b>Geen paniek:</b> je hoeft er niet mee te rekenen. We bekijken rustig waar elk stukje vandaan komt.</p>
+    <p>Tot nu toe schreven we de uitwijking als <b>y(t) = A · sin(2π · t / T)</b>. Dezelfde formule kan je ook korter schrijven, met de <b>hoekfrequentie ω</b> (de Griekse letter omega):</p>
+    <p class="formula-line"><b>y(t) = A · sin(ω · t)</b></p>
+    <p>In de eerste formule mag je 2π · t / T ook schrijven als (2π / T) · t. Vergelijk je dat met ω · t, dan zie je meteen wat ω is:</p>
+    <p class="formula-line"><b>ω = 2π / T</b></p>
+    <p>Symbool: <b>ω</b> · eenheid: <b>rad/s</b> (radialen per seconde)</p>
   </section>
 
-  <!-- Step-by-step explanation of the formula -->
+  <!-- Degrees and radians (short reminder) -->
   <section class="block">
-    <h2>1. De sinus wil een hoek</h2>
-    <p>Kijk naar de simulatie: het punt draait rond, en zijn <b>hoogte</b> tekent de grafiek. De sinus is de "rekenmachine" die bij een <b>hoek</b> zegt hoe hoog het punt zit: van −1 (onderaan) tot +1 (bovenaan).</p>
-    <p class="warning">Kort: in de sinus moet altijd een <b>hoek</b> staan.</p>
-  </section>
-
-  <section class="block">
-    <h2>2. Graden of radialen</h2>
-    <p>Een hoek meet je meestal in <b>graden</b>: één volle toer is 360°. Wiskundigen gebruiken liever een andere eenheid: de <b>radiaal</b> (rad). Het is gewoon een andere maat voor hetzelfde, zoals meter en centimeter.</p>
+    <h2>Graden of radialen</h2>
+    <p>Een hoek meet je meestal in <b>graden</b>: een volledige cirkel is 360°. In de fysica gebruiken we vaak een andere eenheid: de <b>radiaal</b> (rad).</p>
     <table class="phase">
-      <tr><th>toer</th><th>graden</th><th>radialen</th></tr>
-      <tr><td>een kwart toer</td><td>90°</td><td>½π rad</td></tr>
-      <tr><td>een halve toer</td><td>180°</td><td>π rad</td></tr>
-      <tr><td>een volle toer</td><td>360°</td><td><b>2π rad</b></td></tr>
+      <tr><th>cirkel</th><th>graden</th><th>radialen</th></tr>
+      <tr><td>een kwart cirkel</td><td>90°</td><td>½π rad</td></tr>
+      <tr><td>een halve cirkel</td><td>180°</td><td>π rad</td></tr>
+      <tr><td>een volledige cirkel</td><td>360°</td><td><b>2π rad</b></td></tr>
     </table>
-    <p class="warning">Kort: <b>2π rad = 360°</b> = één volle toer = één volledige trilling.</p>
   </section>
 
+  <!-- What omega means: how fast the circle is completed -->
   <section class="block">
-    <h2>3. Van tijd naar hoek: de hoekfrequentie ω</h2>
-    <p>We kennen de <b>tijd</b> t, maar de sinus wil een <b>hoek</b>. We moeten dus weten hoe snel het punt draait.</p>
-    <p>In één periode T draait het punt één volle toer, dus 2π rad. Per seconde is dat:</p>
+    <h2>Wat zegt ω?</h2>
+    <p>De hoekfrequentie ω geeft weer <b>hoe snel</b> de bol op de groene cirkel ronddraait. Dat kan je kort afleiden:</p>
+    <ul>
+      <li>Bij elke trilling legt de bol de cirkel <b>één keer</b> volledig af.</li>
+      <li>De tijd voor één trilling kennen we al: dat is de <b>periode T</b>.</li>
+      <li>We zoeken hoeveel hoek de bol aflegt per seconde. Eén volle cirkel is <b>2π rad</b> en duurt <b>T</b> seconden.</li>
+    </ul>
     <p class="formula-line"><b>ω = 2π / T</b> &nbsp; (in rad/s)</p>
-    <p>Die ω (de Griekse letter omega) heet de <b>hoekfrequentie</b>: hoeveel radialen het punt per seconde draait. Vergelijk het met een snelheid in km/h: hoeveel kilometer per uur.</p>
-    <p class="warning">Kort: <b>ω = 2π / T</b> = hoe snel de hoek groeit, in rad/s.</p>
-  </section>
-
-  <section class="block">
-    <h2>4. ω · t geeft een hoek</h2>
-    <p>Vermenigvuldig je ω met de tijd t, dan krijg je de hoek waarover het punt al gedraaid is. Kijk naar de eenheden:</p>
-    <p class="formula-line">rad/s · s = <b>rad</b></p>
-    <p>De seconden vallen weg en er blijft een hoek over. Precies wat de sinus nodig heeft. Daarom werkt de formule:</p>
-    <p class="formula-line"><b>y(t) = A · sin(ω · t)</b> &nbsp; met &nbsp; <b>ω = 2π / T</b></p>
-    <p>Een voorbeeld: T = 4 s, dus ω = 2π / 4 = ½π rad/s. Na 1 s is de hoek ½π rad = 90°, een kwart toer: het voorwerp zit in de top.</p>
+    <p>Vermenigvuldig je ω met de tijd t, dan krijg je de hoek die de bol al heeft afgelegd: rad/s · s = <b>rad</b>. Dat komt goed uit, want in een sinus moet altijd een <b>hoek</b> staan.</p>
+    <p class="warning">Dit verklaart meteen waarom in de eerste vorm van de formule de factor <b>2π</b> staat: 2π / T is gewoon de hoekfrequentie ω.</p>
   </section>
 
   <!-- 4. Exercises -->
@@ -107,11 +115,11 @@
     </div>
 
     <div class="question" data-type="choice" data-correct="c">
-      <p class="q">2. Hoeveel radialen is één volle toer (360°)?</p>
+      <p class="q">2. Hoeveel radialen is een volledige cirkel (360°)?</p>
       <div class="options">
-        <button type="button" data-value="a" data-feedback="Niet juist. π rad is een halve toer (180°).">π rad</button>
-        <button type="button" data-value="b" data-feedback="Niet juist. 360 is het aantal graden. In radialen is één volle toer 2π.">360 rad</button>
-        <button type="button" data-value="c" data-feedback="Juist! 2π rad = 360° = één volle toer.">2π rad</button>
+        <button type="button" data-value="a" data-feedback="Niet juist. π rad is een halve cirkel (180°).">π rad</button>
+        <button type="button" data-value="b" data-feedback="Niet juist. 360 is het aantal graden. In radialen is een volledige cirkel 2π.">360 rad</button>
+        <button type="button" data-value="c" data-feedback="Juist! 2π rad = 360° = een volledige cirkel.">2π rad</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
@@ -137,8 +145,18 @@
     </div>
 
     <div class="question" data-type="click" data-target="min">
-      <p class="q">5. Klik op een moment waarop het punt op de cirkel driekwart toer (270° of 1,5π rad) gedraaid is.</p>
+      <p class="q">5. Duid het moment aan waarop het trillende voorwerp, wanneer afgebeeld op een cirkel, driekwart van een cirkel heeft afgelegd (270° of 3/2 π rad).</p>
       <canvas class="graph clickable" data-a="6" data-t="3"></canvas>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="question" data-type="choice" data-correct="b">
+      <p class="q">6. Een trilling heeft een periode T = 2 s. Hoe groot is ω?</p>
+      <div class="options">
+        <button type="button" data-value="a" data-feedback="Niet juist. Je deelde 2 door 2π. Het is net omgekeerd: ω = 2π / T.">1/π rad/s</button>
+        <button type="button" data-value="b" data-feedback="Juist! ω = 2π / T = 2π / 2 s = π rad/s: per seconde een halve cirkel.">π rad/s</button>
+        <button type="button" data-value="c" data-feedback="Niet juist. Je vermenigvuldigde met T. Het is ω = 2π / T: delen door T.">4π rad/s</button>
+      </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
 

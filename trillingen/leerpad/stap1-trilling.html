@@ -45,7 +45,7 @@
       <p>De groene pijl is de <b>terugroepende kracht F</b>. Die kracht komt van de <b>veer</b>. Een veer wil altijd terug naar haar rustpositie: rek je ze uit of druk je ze in, dan duwt of trekt ze terug.</p>
       <p><b>Blokje naar beneden:</b> de veer wordt uitgerekt en trekt het blokje terug omhoog. De terugroepende kracht wijst <b>naar boven</b>, naar de evenwichtsstand.</p>
       <p><b>Blokje naar boven:</b> de veer wordt ingedrukt en duwt het blokje terug omlaag. De terugroepende kracht wijst <b>naar beneden</b>, opnieuw naar de evenwichtsstand.</p>
-      <p><b>In de evenwichtsstand</b> is de kracht 0 newton, maar het blokje heeft daar zijn grootste <b>snelheid v</b>. Daardoor schiet het door naar de andere kant, waar de veer het weer terugtrekt. Zo herhaalt de beweging zich steeds opnieuw: een <b>periodieke beweging</b>.</p>
+      <p><b>In de evenwichtsstand</b> is de kracht 0 newton, maar het blokje is nog in beweging. Door zijn <b>traagheid</b> blijft het bewegen en schiet het door naar de andere kant (denk aan de eerste wet van Newton). Daar trekt de veer het weer terug. Zo herhaalt de beweging zich steeds opnieuw: een <b>periodieke beweging</b>.</p>
     </div>
   </section>
 
@@ -59,10 +59,19 @@
       <li><b>y(t)</b>: waar het voorwerp is op tijdstip t</li>
       <li><b>t</b>: het tijdstip waarop de positie wordt bepaald</li>
       <li><b>T</b>: de periode van de trilling (tijd voor één volledige trilling)</li>
-      <li><b>2π</b>: staat voor één volledige trilling, zoals één volle toer (360°) op een cirkel</li>
+      <li><b>2π</b>: staat voor één volledige trilling, zoals een volledige cirkel (360°)</li>
     </ul>
     <p><b>Wat deze symbolen precies betekenen ontdek je in de volgende stappen van het leerpad</b></p>
-    <p>Wanneer het voorwerp de evenwichtslijn benadert, wordt de terugroepende kracht het kleinst. Terug op de positie waar het normaal in rust zou blijven, is deze kracht zelfs nul newton. Maar omdat het nog een snelheid bezit schiet het voorwerp door naar de andere kant van de evenwichtslijn. De terugroepende kracht blijft het voorwerp naar de evenwichtspositie trekken maar verandert nu van zin. Zo blijft de op-en-neer beweging  verdergaan.</p>
+    <p>Wanneer het voorwerp de evenwichtslijn benadert, wordt de terugroepende kracht het kleinst. Terug op de positie waar het normaal in rust zou blijven, is deze kracht zelfs nul newton. Maar omdat het nog in beweging is, blijft het door zijn <b>traagheid</b> verder bewegen en schiet het door naar de andere kant van de evenwichtslijn. De terugroepende kracht blijft het voorwerp naar de evenwichtspositie trekken maar verandert nu van zin. Zo blijft de op-en-neer beweging  verdergaan.</p>
+
+    <div class="explain">
+      <h3>Waar is de terugroepende kracht het grootst?</h3>
+      <p>Hoe meer de veer uitgerekt of ingedrukt is, hoe harder ze terugtrekt of terugduwt.</p>
+      <p><b>In het laagste punt</b> is de veer het meest uitgerekt. De terugroepende kracht is daar het grootst en wijst <b>omhoog</b>. In de grafiek is dat een <b>dal</b>.</p>
+      <p><b>In het hoogste punt</b> is de veer het meest ingedrukt. Ook daar is de kracht het grootst, maar nu wijst ze <b>omlaag</b>. In de grafiek is dat een <b>top</b>.</p>
+      <p><b>In de evenwichtsstand</b> is de terugroepende kracht 0.</p>
+    </div>
+
     <p class="warning">Elk voorwerp met een terugroepende kracht naar een evenwichtsstand kan trillen: een veer, een schommel, een snaar, je trommelvlies, de vering van een auto.</p>
   </section>
 
@@ -80,28 +89,43 @@
       <p class="feedback" aria-live="polite"></p>
     </div>
 
-    <div class="question" data-type="choice" data-correct="b">
-      <p class="q">2. Je trekt de massa naar beneden en laat los. In welke richting trekt de veer?</p>
-      <div class="options">
-        <button type="button" data-value="a" data-feedback="Niet juist. De veer is uitgerekt en trekt de massa terug naar de evenwichtsstand, dus omhoog.">Naar beneden</button>
-        <button type="button" data-value="b" data-feedback="Juist! De terugroepende kracht wijst altijd naar de evenwichtsstand.">Omhoog, naar de evenwichtsstand</button>
-        <button type="button" data-value="c" data-feedback="Niet juist. Zodra de massa uit de evenwichtsstand is, werkt er een terugroepende kracht.">In geen enkele richting</button>
+    <div class="question" data-type="text" data-answers="evenwichtsstand|evenwichtspositie|evenwicht|rustpositie|rustpunt|midden"
+         data-right-feedback="Juist! Boven de evenwichtsstand wijst de kracht omlaag, eronder wijst ze omhoog: altijd naar de evenwichtsstand."
+         data-mistakes="omhoog|omlaag|boven|beneden|onder"
+         data-mistake-feedback="Niet helemaal. Omhoog of omlaag wisselt telkens. Naar welke plaats wijst de groene pijl altijd?"
+         data-wrong-feedback="Niet juist. Kijk naar de groene pijl in de simulatie: naar welke plaats wijst hij altijd?">
+      <p class="q">2. Vul aan: de terugroepende kracht wijst altijd naar de ...</p>
+      <div class="answer">
+        <label><input type="text" aria-label="Antwoord vraag 2" autocomplete="off"></label>
+        <button type="button" class="check">Controleer</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="question" data-type="number" data-answer="0" data-tolerance="0.001"
+         data-wrong-feedback="Niet juist. Kijk naar de groene pijl op het moment dat het blokje door het midden gaat. Hoe groot is hij daar?"
+         data-right-feedback="Juist! In de evenwichtsstand is de veer niet extra uitgerekt of ingedrukt, dus de terugroepende kracht is 0 N. De groene pijl verdwijnt daar.">
+      <p class="q">3. Hoe groot is de terugroepende kracht op het moment dat het blokje door de evenwichtsstand gaat?</p>
+      <div class="answer">
+        <label>F = <input type="text" inputmode="decimal" aria-label="F"> N</label>
+        <button type="button" class="check">Controleer</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
 
     <div class="question" data-type="choice" data-correct="a">
-      <p class="q">3. In de evenwichtsstand is de terugroepende kracht 0. Waarom blijft de massa daar dan niet staan?</p>
+      <p class="q">4. In de evenwichtsstand is de terugroepende kracht 0. Waarom blijft het blokje daar dan niet staan?</p>
       <div class="options">
-        <button type="button" data-value="a" data-feedback="Juist! De kracht is 0, maar de massa beweegt nog. Ze schiet door tot de kracht haar aan de andere kant afremt.">Ze heeft daar haar grootste snelheid en schiet door (traagheid)</button>
-        <button type="button" data-value="b" data-feedback="Niet juist. In de evenwichtsstand is de kracht net 0. Kijk naar de groene pijl in de simulatie.">Omdat de veer daar het hardst trekt</button>
-        <button type="button" data-value="c" data-feedback="Niet juist. Het is de snelheid van de massa (traagheid) die haar doet doorschieten.">Omdat de zwaartekracht haar wegduwt</button>
+        <button type="button" data-value="a" data-feedback="Juist! Het blokje is nog in beweging. Zonder kracht blijft een voorwerp bewegen: dat is traagheid (eerste wet van Newton). Pas aan de andere kant remt de veer het af.">Het blokje is nog in beweging, en door zijn traagheid blijft het bewegen</button>
+        <button type="button" data-value="b" data-feedback="Niet juist. De snelheid is daar wel het grootst, maar dat is niet de reden. Ook met een kleine snelheid zou het blokje doorschieten. Welke eigenschap zorgt ervoor dat een bewegend voorwerp blijft bewegen?">Omdat de snelheid daar het grootst is</button>
+        <button type="button" data-value="c" data-feedback="Niet juist. In de evenwichtsstand is de kracht net 0. Kijk naar de groene pijl in de simulatie.">Omdat de veer daar het hardst trekt</button>
+        <button type="button" data-value="d" data-feedback="Niet juist. Het is niet de zwaartekracht die het blokje doorduwt, maar zijn traagheid: een bewegend voorwerp blijft bewegen.">Omdat de zwaartekracht het blokje wegduwt</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
 
     <div class="question" data-type="click" data-target="forceMax">
-      <p class="q">4. Klik op een moment waarop de terugroepende kracht het grootst is.</p>
+      <p class="q">5. Klik op een moment waarop de terugroepende kracht het grootst is.</p>
       <canvas class="graph clickable" data-a="6" data-t="3"></canvas>
       <p class="feedback" aria-live="polite"></p>
     </div>
