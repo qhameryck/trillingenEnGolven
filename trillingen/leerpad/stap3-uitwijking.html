@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stap 3 · Uitwijking</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="styleLeerpad.css">
+  <script src="scriptLeerpad.js" defer></script>
+</head>
+<body data-step="3" data-steps="7">
+<div class="wrap">
+
+  <!-- Navigation and progress -->
+  <a class="back" href="../trillingen.html">← Terug naar het hoofdmenu</a>
+  <div class="progress" aria-label="Voortgang leerpad"><div class="progress-bar"></div></div>
+
+  <header>
+    <p class="step-label">Stap 3 van 7</p>
+    <h1>Uitwijking</h1>
+  </header>
+
+  <!-- 1. Example / predict -->
+  <section class="block">
+    <h2>Denk eerst na</h2>
+    <p>Het blokje, met massa m, op de veer gaat telkens op en neer. Op elk moment zit het blokje ergens: <b>boven</b> of <b>onder</b> de plaats waar hij in rust hing, of er net voorbij.</p>
+    <p class="predict">Voorspel: hoe kan je met één getal zeggen waar het blokje op een bepaald moment is?</p>
+    <div class="predict-answer">
+      <label for="voorspelling">Schrijf je voorspelling op (minstens één volledige zin):</label>
+      <textarea id="voorspelling" rows="3" placeholder="Ik denk dat een getal doorheen de tijd..."></textarea>
+      <button type="button" class="primary">Leg mijn voorspelling vast</button>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 2. Mini interaction -->
+  <section class="block">
+    <h2>Kijk en ontdek</h2>
+    <div class="stage"><canvas class="mini" data-highlight="uitwijking kracht" data-drag data-t="4" aria-label="Massa aan een veer met de uitwijking en de terugroepende kracht als pijl"></canvas></div>
+    <div class="buttons">
+      <button id="play" class="primary" type="button">Pauze</button>
+      <span class="readout">y = <b id="ry">0,000</b> m</span>
+    </div>
+    <div class="explain">
+      <h3>Uitleg</h3>
+      <p>Om met één getal te zeggen waar het blokje is, meten we vanaf een vast punt: de <b>evenwichtsstand</b>. Dat getal is de <b>uitwijking y</b>: de donkere pijl van de evenwichtsstand naar het blokje.</p>
+      <p><b>Boven de evenwichtsstand</b> is y <b>positief</b>, bv. y = +0,04 m. <b>Eronder</b> is y <b>negatief</b>, bv. y = −0,04 m. Het teken vertelt dus aan welke kant het blokje zit, het getal hoe ver.</p>
+      <p>Het blokje beweegt, dus y verandert voortdurend. De grafiek tekent y op elk tijdstip t: zo ontstaat de golvende lijn. Die lijn is <b>niet</b> de weg die het blokje aflegt; het blokje gaat gewoon op en neer.</p>
+    </div>
+
+  </section>
+
+  <!-- 3. Definition -->
+  <section class="block definition">
+    <h2>Wat is de uitwijking?</h2>
+    
+    <!-- Formula: always the same, data-focus decides which parts are circled -->
+    <p class="formula-bar" data-focus="y" data-related="t">
+      <span data-part="y">y(t)</span> = <span data-part="A">A</span> · <span data-part="sin">sin</span>(<span data-part="w">2π · <span data-part="t">t</span> / <span data-part="T">T</span></span>)
+    </p>
+
+    <p>De <b>uitwijking y</b> is de afstand van het voorwerp tot de evenwichtsstand <b>op één bepaald moment</b>.</p>
+    <p>Boven de evenwichtsstand is y <b>positief</b>, eronder <b>negatief</b>. Omdat het voorwerp beweegt, verandert y voortdurend: daarom schrijven we y(t).</p>
+    <p>De <b>t</b> in de formule (met stippellijn) is het <b>tijdstip</b>. Kies je een tijdstip t, dan geeft de formule de uitwijking y op dat moment.</p>
+    <p>Symbool: <b>y</b> · eenheid: <b>m</b></p>
+        <p class="warning">De uitwijking is niet altijd een afstand. Bij een slinger of schommel kijk je naar de <b>hoek θ</b> met de verticale evenwichtslijn. Dan wordt de formule θ(t) = θ<sub>max</sub> · sin(2π · t / T), met θ in <b>graden</b> of <b>radialen</b>.</p>
+  </section>
+
+  <!-- 4. Exercises -->
+  <section class="block">
+    <h2>Oefen</h2>
+
+    <div class="question" data-type="choice" data-correct="b">
+      <p class="q">1. Het blokje hangt 0,03 m <b>onder</b> de evenwichtsstand. Wat is de uitwijking?</p>
+      <div class="options">
+        <button type="button" data-value="a" data-feedback="Niet juist. Onder de evenwichtsstand is de uitwijking negatief.">+0,03 m</button>
+        <button type="button" data-value="b" data-feedback="Juist! 0,03 m van de evenwichtsstand, en eronder, dus negatief.">−0,03 m</button>
+        <button type="button" data-value="c" data-feedback="Niet juist. De uitwijking is 0 enkel in de evenwichtsstand zelf.">0 m</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="question" data-type="number" data-answer="-0.05" data-tolerance="0.003"
+         data-mistake="0.05" data-mistake-feedback="Let op het teken: de grafiek ligt daar onder de evenwichtslijn, dus de uitwijking is negatief.">
+      <p class="q">2. Lees de uitwijking af op t = 3 s.</p>
+      <canvas class="graph" data-a="5" data-t="4"></canvas>
+      <div class="answer">
+        <label>y = <input type="text" inputmode="decimal" aria-label="y"> m</label>
+        <button type="button" class="check">Controleer</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="question" data-type="click" data-target="negative">
+      <p class="q">3. Klik op een moment waarop de uitwijking negatief is.</p>
+      <canvas class="graph clickable" data-a="6" data-t="3"></canvas>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+
+    <div class="question" data-type="choice" data-correct="a">
+      <p class="q">4. Het blokje start in de evenwichtsstand. Wat is de uitwijking na precies één volledige trilling?</p>
+      <div class="options">
+        <button type="button" data-value="a" data-feedback="Juist! Na één volledige trilling is het voorwerp terug waar het begon.">0 m, weer in de evenwichtsstand</button>
+        <button type="button" data-value="b" data-feedback="Niet juist. Dat is de afgelegde weg van top tot dal, niet de uitwijking.">Twee keer de amplitude</button>
+        <button type="button" data-value="c" data-feedback="Niet juist. Dat is de totale afgelegde weg tijdens één trilling. De uitwijking is de afstand tot de evenwichtsstand.">Vier keer de amplitude</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
+
+    <p class="done" hidden>Stap voltooid ✓</p>
+  </section>
+
+  <!-- 5. Previous / next -->
+  <nav class="nav">
+    <a class="btn" href="stap2-evenwicht.html">← Vorige: evenwichtsstand</a>
+    <a class="btn primary" href="stap3-amplitude.html">Volgende: amplitude →</a>
+  </nav>
+
+</div>
+</body>
+</html>

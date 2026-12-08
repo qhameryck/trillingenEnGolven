@@ -1,12 +1,13 @@
 // Start of the learning path: the mass-spring system WITHOUT sliders, formula or help lines.
-// Students watch how the moving mass draws the graph and write down what they notice.
+// Students drag the mass away from the equilibrium position and let go: the mass starts to
+// vibrate with the amplitude they chose, and draws the graph. Then they write down what they notice.
 // Only after they have written something, the button to step 1 is unlocked.
 // The drawing code is an own, stripped-down copy of scriptMassaVeerSysteem.js,
 // so changes to the full simulation do not affect this page.
  
 // constants =====================================================================================================================
-const A = 5;              // cm, fixed amplitude (no slider on this page)
 const T = 2;              // s, fixed period (no slider on this page)
+const AMAX = 10;          // cm, the mass can be dragged at most this far from the equilibrium position
 const WINDOW = 10;        // seconds visible in the graph
 const YMAX = 11;          // cm, scale of the graph
 const MIN_CHARS = 15;     // minimum length of the answer before the student may continue
@@ -23,6 +24,13 @@ const hint = document.getElementById('hint');         // short message under the
  
 let t = 0;
 let hist = [];            // {t, y}: the points of the graph
+ 
+// state of the mass: 'rest' (in equilibrium, waiting), 'drag' (held by the student), 'free' (vibrating)
+let mode = 'rest';
+let A = 0;                // cm, amplitude = the position where the student let go
+let tRelease = 0;         // s, moment the student let go
+let dragY = 0;            // cm, position of the mass while it is held
+let layout = null;        // positions of the drawing, needed to convert the mouse position to cm
  
 // ============================================================================================================================
  
@@ -44,8 +52,11 @@ function resize(){
 function roundRect(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
  
 // position of the mass at time t
+// after letting go the mass starts at its largest deviation, so we use a cosine
 function curY(){
-  return A * Math.sin(2*Math.PI*t/T);
+  if (mode === 'drag') return dragY;
+  if (mode === 'free') return A * Math.cos(2*Math.PI*(t - tRelease)/T);
+  return 0;
 }
  
 // ============================================================================================================================================
@@ -66,6 +77,8 @@ function draw(){
   const scale = (bottom - midY - 22) / YMAX;           // px per cm
   const toPx = y => midY - y * scale;
   const gx0 = devW + 44, gx1 = W - 14;                 // graph area
+  const cx0 = devW * 0.5;
+  layout = { midY, scale, cx: cx0, my: toPx(curY()) };  // remembered for dragging
  
   // ceiling
   const cx = devW * 0.5;
@@ -94,6 +107,13 @@ function draw(){
   ctx.fillStyle = c.mass; roundRect(cx-mw/2, my-mh/2, mw, mh, 6); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = '700 14px ' + css('--body'); ctx.textAlign='center';
   ctx.fillText('m', cx, my+5); ctx.textAlign='left';
+ 
+  // hint as long as the student has not touched the mass yet
+  if (mode === 'rest'){
+    ctx.fillStyle = c.mass; ctx.font = '700 13px ' + css('--body'); ctx.textAlign = 'center';
+    ctx.fillText('↕ Sleep mij', cx, my + mh/2 + 18);
+    ctx.textAlign = 'left';
+  }
  
   // graph: grid and axes
   ctx.strokeStyle = c.grid; ctx.lineWidth = 1;
@@ -146,13 +166,70 @@ function tick(now){
 // ============================================================================================================================================
  
  
+// Dragging the mass (mouse, touchscreen and pen) ===============================================================================
+ 
+// vertical mouse position on the canvas -> deviation in cm (limited to -AMAX ... +AMAX)
+function pointerToCm(e){
+  const r = cv.getBoundingClientRect();
+  const yCm = (layout.midY - (e.clientY - r.top)) / layout.scale;
+  return Math.max(-AMAX, Math.min(AMAX, yCm));
+}
+ 
+// true when the pointer is on (or close to) the mass
+function onMass(e){
+  if (!layout) return false;
+  const r = cv.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  return Math.abs(x - layout.cx) < 40 && Math.abs(y - layout.my) < 30;
+}
+ 
+cv.addEventListener('pointerdown', e => {
+  if (!onMass(e)) return;
+  mode = 'drag';
+  dragY = pointerToCm(e);
+  cv.setPointerCapture(e.pointerId);   // keep receiving moves, also outside the canvas
+  cv.style.cursor = 'grabbing';
+});
+ 
+cv.addEventListener('pointermove', e => {
+  if (mode === 'drag') { dragY = pointerToCm(e); return; }
+  cv.style.cursor = onMass(e) ? 'grab' : 'default';
+});
+ 
+function release(){
+  if (mode !== 'drag') return;
+  A = dragY;                           // the amplitude is where the student let go
+  tRelease = t;
+  mode = Math.abs(A) < 0.3 ? 'rest' : 'free';   // let go in equilibrium: nothing happens
+  cv.style.cursor = 'grab';
+}
+ 
+cv.addEventListener('pointerup', release);
+cv.addEventListener('pointercancel', release);
+ 
+// ============================================================================================================================================
+ 
+ 
 // Textbox: unlock the next step once the student has written enough =========================================================
  
+// an answer counts when it looks like a real sentence:
+//   at least 4 different words of 2+ letters, 20+ characters, no letter 4 times in a row ("sssss"),
+//   and almost every word contains a vowel (so no "sdfg qwrt ...")
+function looksLikeSentence(text){
+  const words = (text.toLowerCase().match(/[a-zà-ÿ]{2,}/g) || []);
+  const different = new Set(words).size;
+  const withVowel = words.filter(w => /[aeiouyàâäéèêëïîôöüû]/.test(w)).length;
+  return text.length >= 20
+      && different >= 4
+      && !/(.)\1{3,}/i.test(text)
+      && withVowel >= 0.8 * words.length;
+}
+
 function checkAnswer(){
-  const ok = answerBox.value.trim().length >= MIN_CHARS;
+  const ok = looksLikeSentence(answerBox.value.trim());
   nextBtn.classList.toggle('locked', !ok);
   nextBtn.setAttribute('aria-disabled', ok ? 'false' : 'true');
-  hint.textContent = ok ? 'Top! Je mag verder naar stap 1.' : 'Schrijf minstens één zin om verder te gaan.';
+  hint.textContent = ok ? 'Top! Je mag verder naar stap 1.' : 'Schrijf minstens één echte zin over wat je ziet om verder te gaan.';
   hint.classList.toggle('ok', ok);
   try { localStorage.setItem('leerpad-start-antwoord', answerBox.value); } catch (e) { /* storage not available: no problem */ }
 }

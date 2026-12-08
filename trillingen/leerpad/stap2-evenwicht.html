@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stap 3 · Evenwichtsstand</title>
+  <title>Stap 2 · Evenwichtsstand</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="styleLeerpad.css">
   <script src="scriptLeerpad.js" defer></script>
 </head>
-<body data-step="3" data-steps="7">
+<body data-step="2" data-steps="7">
 <div class="wrap">
 
   <!-- Navigation and progress -->
@@ -16,7 +16,7 @@
   <div class="progress" aria-label="Voortgang leerpad"><div class="progress-bar"></div></div>
 
   <header>
-    <p class="step-label">Stap 3 van 7</p>
+    <p class="step-label">Stap 2 van 7</p>
     <h1>Evenwichtsstand</h1>
   </header>
 
@@ -25,12 +25,18 @@
     <h2>Denk eerst na</h2>
     <p>Als je een schommel loslaat en niemand duwt nog, komt hij na een tijd tot rust. Een gsm aan een veer komt uiteindelijk ook stil te hangen.</p>
     <p class="predict">Voorspel: waar komt het voorwerp tot rust? Bovenaan, onderaan of ergens in het midden?</p>
+    <div class="predict-answer">
+      <label for="voorspelling">Schrijf je voorspelling op (minstens één volledige zin):</label>
+      <textarea id="voorspelling" rows="3" placeholder="Ik denk dat het voorwerp tot rust komt..."></textarea>
+      <button type="button" class="primary">Leg mijn voorspelling vast</button>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
   </section>
 
   <!-- 2. Mini interaction -->
   <section class="block">
     <h2>Probeer het zelf</h2>
-    <div class="stage"><canvas class="mini" data-highlight="evenwicht" data-a="5" data-t="2" aria-label="Massa aan een veer met de evenwichtsstand aangeduid"></canvas></div>
+    <div class="stage"><canvas class="mini" data-highlight="evenwicht kracht" data-drag data-t="5" aria-label="Massa aan een veer met de evenwichtsstand aangeduid"></canvas></div>
     <div class="buttons">
       <button id="play" class="primary" type="button">Pauze</button>
     </div>
@@ -39,12 +45,12 @@
   <!-- 3. Definition -->
   <section class="block definition">
     <h2>Wat is de evenwichtsstand?</h2>
-    <p>De <b>evenwichtsstand</b> is de plaats waar het voorwerp <b>in rust</b> blijft hangen. Daar is de terugroepende kracht 0 en de <b>uitwijking 0</b>.</p>
-    <p>Op de grafiek is dat de <b>evenwichtslijn</b>: de horizontale lijn y = 0. De trilling gebeurt rond die lijn, evenveel erboven als eronder.</p>
-    <p class="warning">Let op: de evenwichtsstand is niet het laagste punt van de beweging. Het voorwerp gaat er evenver boven als onder.</p>
+    <p>De <b>evenwichtsstand</b> is de plaats waar het voorwerp, wanneer het voorwerp in <b>rust</b> is, blijft hangen. Daar is de terugroepende kracht 0 newton en is er <b>geen uitwijking</b>.</p>
+    <p>Op een grafiek kunnen we dit voorstellen met een evenwichtslijn. In bovenstaande voorbeeld is dit de horizontale lijn op y= 0 m. De trilling gebeurt symmetrisch rond die lijn, evenveel erboven als eronder.</p>
+    <p class="warning">De evenwichtslijn hoeft niet noodzakelijk op y= 0 m te liggen. Maar ze ligt wel altijd op de symmetrie-as van de trillingsgrafiek. (zie oefenvraag 1)</p>
   </section>
 
-  <!-- 4. Exercises -->
+  <!-- 3. Exercises -->
   <section class="block">
     <h2>Oefen</h2>
 
@@ -87,10 +93,29 @@
     <p class="done" hidden>Stap voltooid ✓</p>
   </section>
 
+  <!-- 4. Extension: damping (optional) -->
+  <section class="block extra-note">
+    <h2>Waarom stopt een echte trilling? <span class="badge-extra">Uitbreiding</span></h2>
+    <p>Je weet nu dat het blokje <b>in rust</b> in de evenwichtsstand blijft hangen. Maar in de simulatie hierboven komt het nooit tot rust: het blijft eeuwig op en neer gaan. Een echte veer stopt na een tijdje wel. Hoe komt dat?</p>
+    <p class="look">Zet de wrijving aan, trek het blokje omlaag en laat los. Wat gebeurt er met de uitwijking? En waar komt het blokje uiteindelijk tot rust?</p>
+    <div class="stage"><canvas class="mini" data-highlight="evenwicht" data-drag data-t="2" aria-label="Massa aan een veer, met of zonder wrijving"></canvas></div>
+    <div class="buttons">
+      <button id="damp" type="button">Wrijving: uit</button>
+    </div>
+    <div class="explain">
+      <h3>Uitleg</h3>
+      <p>In het echt is er altijd <b>wrijving</b>: de luchtweerstand op het blokje en wrijving in de veer zelf. Die wrijvingskracht werkt de beweging altijd tegen.</p>
+      <p>Daardoor gaat er bij elke trilling een beetje energie verloren. De uitwijkingen worden steeds kleiner: we spreken van een <b>gedempte trilling</b>.</p>
+      <p>Uiteindelijk komt het blokje tot rust in de <b>evenwichtsstand</b>, de enige plaats waar de terugroepende kracht 0 N is. Daarom heet die plaats ook zo.</p>
+      <p>Binnen dit leerpad werken we verder zonder wrijving, zoals in de eerste simulatie. Dit heet een <b>on gedempte harmonische trilling</b>.</p>
+    </div>
+    <p>In de oefeningen en de volgende stappen werken we verder zonder wrijving, zoals in de eerste simulatie.</p>
+  </section>
+
   <!-- 5. Previous / next -->
   <nav class="nav">
-    <a class="btn" href="stap2-uitwijking.html">← Vorige: uitwijking</a>
-    <a class="btn primary" href="stap4-amplitude.html">Volgende: amplitude →</a>
+    <a class="btn" href="stap1-trilling.html">← Vorige: trilling</a>
+    <a class="btn primary" href="stap3-uitwijking.html">Volgende: uitwijking →</a>
   </nav>
 
 </div>

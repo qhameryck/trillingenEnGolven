@@ -3,21 +3,21 @@
    Eén stylesheet voor alle stappen van het leerpad.
    Elke pagina: voorbeeld -> simulatie -> definitie -> oefeningen.
    ========================================================= */
-
-
+ 
+ 
 /* ---------- 1. Basis-reset ---------- */
-
+ 
 * {
   box-sizing: border-box;
 }
-
+ 
 body {
   margin: 0;
 }
-
-
+ 
+ 
 /* ---------- 2. Variabelen (kleuren en lettertypes) ---------- */
-
+ 
 :root {
   /* algemene kleuren */
   --bg: #f3f5f7;        /* achtergrond pagina */
@@ -25,30 +25,31 @@ body {
   --fg: #14202b;        /* gewone tekst */
   --muted: #5b6b78;     /* minder belangrijke tekst */
   --line: #d5dde3;      /* randen */
-
+ 
   /* kleuren in de simulatie */
   --spring: #3d5566;    /* veer */
   --mass: #e0662b;      /* massa + hoofdknop */
   --trace: #1f6fd1;     /* grafieklijn */
   --eq: #7a8a96;        /* evenwichtslijn */
   --help: #1a9c6b;      /* het begrip dat oplicht */
+  --disp: #2b3a4a;      /* uitwijking y (paars, los van de groene kracht) */
   --grid: #e6ebef;      /* rooster van de grafiek */
-
+ 
   /* feedback */
   --ok: #1a7f52;        /* juist */
   --ok-bg: #e5f5ec;
   --bad: #b3261e;       /* fout */
   --bad-bg: #fbe9e7;
-
+ 
   /* lettertypes */
   --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }
-
-
+ 
+ 
 /* ---------- 3. Pagina ---------- */
-
+ 
 body {
   background: var(--bg);
   color: var(--fg);
@@ -56,7 +57,7 @@ body {
   font-size: 17px;
   line-height: 1.55;
 }
-
+ 
 /* Smaller dan de simulaties: tekst leest beter in een smalle kolom */
 .wrap {
   max-width: 820px;
@@ -65,20 +66,20 @@ body {
   display: grid;
   gap: 16px;
 }
-
-
+ 
+ 
 /* ---------- 4. Navigatie en voortgang ---------- */
-
+ 
 .back {
   color: var(--muted);
   text-decoration: none;
   font-weight: 700;
 }
-
+ 
 .back:hover {
   color: var(--fg);
 }
-
+ 
 /* Grijze balk met daarin een gekleurde balk (breedte gezet door het script) */
 .progress {
   height: 8px;
@@ -86,13 +87,13 @@ body {
   border-radius: 99px;
   overflow: hidden;
 }
-
+ 
 .progress-bar {
   height: 100%;
   width: 0;
   background: var(--mass);
 }
-
+ 
 /* Vorige / volgende onderaan */
 .nav {
   display: flex;
@@ -100,78 +101,78 @@ body {
   justify-content: space-between;
   gap: 8px;
 }
-
-
+ 
+ 
 /* ---------- 5. Titels ---------- */
-
+ 
 .step-label {
   margin: 0;
   color: var(--muted);
   font-weight: 700;
 }
-
+ 
 h1 {
   font-family: var(--display);
   font-size: clamp(1.6rem, 4vw, 2.3rem);
   margin: 0;
 }
-
+ 
 h2 {
   font-family: var(--display);
   font-size: 1.2rem;
   margin: 0 0 8px;
 }
-
-
+ 
+ 
 /* ---------- 6. Blokken ---------- */
-
+ 
 .block {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 16px 18px;
   display: grid;
-  gap: 10px;
+  gap: 30px;
 }
-
+ 
 .block p {
   margin: 0;
 }
-
+ 
 /* Voorspelvraag */
 .predict {
   font-weight: 700;
   border-left: 4px solid var(--mass);
   padding-left: 10px;
 }
-
+ 
 /* Definitie: groene rand links */
 .definition {
   border-left: 5px solid var(--help);
 }
-
+ 
 /* Waarschuwing voor een misconceptie */
 .warning {
   background: #fff6e8;
   border-radius: 8px;
   padding: 8px 12px;
 }
-
-
+ 
+ 
 /* ---------- 7. Simulatie (canvas) ---------- */
-
+ 
 .stage {
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
 }
-
+ 
 canvas.mini {
   display: block;
   width: 100%;
   height: 300px;
 }
-
+ 
 /* Statische grafiek bij een oefening */
 canvas.graph {
   display: block;
@@ -180,44 +181,44 @@ canvas.graph {
   border: 1px solid var(--line);
   border-radius: 10px;
 }
-
+ 
 canvas.clickable {
   cursor: crosshair;
 }
-
-
+ 
+ 
 /* ---------- 8. Schuifjes ---------- */
-
+ 
 .ctl {
   display: grid;
   gap: 4px;
 }
-
+ 
 .ctl label {
   display: flex;
   justify-content: space-between;
   font-weight: 700;
 }
-
+ 
 .ctl output {
   font-family: var(--mono);
   color: var(--trace);
 }
-
+ 
 input[type="range"] {
   width: 100%;
   accent-color: var(--mass);
 }
-
-
+ 
+ 
 /* ---------- 9. Knoppen ---------- */
-
+ 
 .buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-
+ 
 /* .btn = link die eruitziet als een knop */
 button, .btn {
   font: inherit;
@@ -230,50 +231,50 @@ button, .btn {
   cursor: pointer;
   text-decoration: none;
 }
-
+ 
 button.primary, .btn.primary {
   background: var(--mass);
   border-color: var(--mass);
   color: #fff;
 }
-
+ 
 button:focus-visible, .btn:focus-visible, input:focus-visible {
   outline: 3px solid var(--trace);
   outline-offset: 2px;
 }
-
-
+ 
+ 
 /* ---------- 10. Oefeningen ---------- */
-
+ 
 .question {
   display: grid;
   gap: 8px;
   padding: 12px 0;
   border-top: 1px solid var(--line);
 }
-
+ 
 .question .q {
   font-weight: 700;
 }
-
+ 
 /* Antwoordknoppen van een meerkeuzevraag */
 .options {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-
+ 
 /* Gekozen antwoord: juist (groen) of fout (rood) */
 .options button.right {
   background: var(--ok-bg);
   border-color: var(--ok);
 }
-
+ 
 .options button.wrong {
   background: var(--bad-bg);
   border-color: var(--bad);
 }
-
+ 
 /* Invulvraag */
 .answer {
   display: flex;
@@ -281,7 +282,7 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   gap: 8px;
   align-items: center;
 }
-
+ 
 .answer input {
   font: inherit;
   width: 6em;
@@ -289,34 +290,34 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   border: 1px solid var(--line);
   border-radius: 6px;
 }
-
+ 
 /* Feedbacktekst onder de vraag (leeg tot er geantwoord is) */
 .feedback {
   border-radius: 8px;
 }
-
+ 
 .feedback.ok {
   background: var(--ok-bg);
   color: var(--ok);
   padding: 8px 12px;
 }
-
+ 
 .feedback.bad {
   background: var(--bad-bg);
   color: var(--bad);
   padding: 8px 12px;
 }
-
+ 
 /* Verschijnt als alle vragen juist zijn */
 .done {
   font-weight: 700;
   color: var(--ok);
   font-size: 1.1rem;
 }
-
-
+ 
+ 
 /* ---------- 11. Voorbeelden en overzicht ---------- */
-
+ 
 /* Lijst met voorbeelden uit het dagelijks leven */
 .examples {
   margin: 0;
@@ -324,18 +325,18 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   display: grid;
   gap: 2px;
 }
-
+ 
 /* Meetwaarde onder de simulatie (bv. y = ... cm) */
 .readout {
   font-family: var(--mono);
   color: var(--muted);
 }
-
+ 
 .readout b {
   color: var(--fg);
   font-weight: 500;
 }
-
+ 
 /* Overzicht van de stappen op de laatste pagina */
 .overview {
   margin: 0;
@@ -344,63 +345,63 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   display: grid;
   gap: 4px;
 }
-
+ 
 .overview li::before {
   display: inline-block;
   width: 1.5em;
 }
-
+ 
 .overview li.is-done::before {
   content: "✓";
   color: var(--ok);
   font-weight: 700;
 }
-
+ 
 .overview li.not-done::before {
   content: "○";
   color: var(--muted);
 }
-
-
+ 
+ 
 /* Formule op een eigen regel, gecentreerd (stap 7) */
 .formula-line {
   font-family: var(--mono);
   text-align: center;
   font-size: 1.05rem;
 }
-
+ 
 /* Tabel met de hoek per moment (stap 7) */
 .phase {
   border-collapse: collapse;
   font-size: 0.95rem;
 }
-
+ 
 .phase th, .phase td {
   border: 1px solid var(--line);
   padding: 4px 10px;
   text-align: center;
 }
-
+ 
 .phase th {
   background: var(--bg);
 }
-
-
+ 
+ 
 /* ---------- 12. Smalle schermen (gsm) ---------- */
-
+ 
 @media (max-width: 560px) {
   canvas.mini {
     height: 260px;
   }
 }
-
-
-
-
+ 
+ 
+ 
+ 
 /* ---------- 13. Formulebalk in de uitleg ---------- */
 /* Op elke stap dezelfde formule; data-focus zegt welke delen omcirkeld worden,
    bv. data-focus="A" of data-focus="y t" (meerdere delen: spatie ertussen) */
-
+ 
 .formula-bar {
   font-family: var(--mono);
   font-size: clamp(1rem, 3vw, 1.3rem);
@@ -413,7 +414,7 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   overflow-x: auto;      /* op smalle schermen horizontaal scrollen */
   white-space: nowrap;   /* formule niet afbreken */
 }
-
+ 
 /* Elk deel van de formule: ruimte voor de cirkel */
 .formula-bar [data-part] {
   display: inline-block;
@@ -422,7 +423,7 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   border-radius: 999px;  /* ovaal */
   color: var(--muted);
 }
-
+ 
 /* Het deel dat op deze stap besproken wordt: omcirkeld en in de kleur van het begrip */
 .formula-bar[data-focus~="y"]   [data-part="y"],
 .formula-bar[data-focus~="A"]   [data-part="A"],
@@ -437,6 +438,18 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   background: #e8f6f0;   /* heel licht groen */
 }
 
+/* Verwant deel van de formule: zelfde kleur, maar met een stippellijn,
+   bv. data-related="t" bij data-focus="y" (y hangt af van t) */
+.formula-bar[data-related~="y"] [data-part="y"],
+.formula-bar[data-related~="A"] [data-part="A"],
+.formula-bar[data-related~="t"] [data-part="t"],
+.formula-bar[data-related~="T"] [data-part="T"],
+.formula-bar[data-related~="w"] [data-part="w"] {
+  border-color: var(--help);
+  border-style: dashed;
+  color: var(--help);
+}
+ 
 /* Kleine uitleg onder de formule */
 .formula-note {
   text-align: center;
@@ -444,9 +457,9 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   font-size: 0.95rem;
   margin: -4px 0 12px;
 }
-
+ 
 /* ---------- 14. Uitbreiding (stap 7) ---------- */
-
+ 
 /* Label "Uitbreiding" naast het stapnummer */
 .badge-extra {
   display: inline-block;
@@ -459,19 +472,19 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   font-weight: 700;
   vertical-align: middle;
 }
-
+ 
 /* Melding bovenaan: blauwe rand in plaats van de gewone */
 .extra-note {
   border-left: 5px solid var(--trace);
   background: #eef4fd;
 }
-
+ 
 .extra-note p {
   margin: 0 0 10px;
 }
-
+ 
 /* ---------- 15. Filmpje ---------- */
-
+ 
 /* Kader rond het filmpje: breedbeeld, schaalt mee met de breedte */
 .video {
   aspect-ratio: 16 / 9;
@@ -480,20 +493,82 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   overflow: hidden;
   background: #000;      /* zwarte balken als het filmpje een andere verhouding heeft */
 }
-
+ 
 .video video {
   width: 100%;
   height: 100%;
   display: block;
 }
-
+ 
 /* Bronvermelding onder een filmpje */
 .source {
   margin: 4px 0 12px;
   font-size: 0.85rem;
   color: var(--muted);
 }
-
+ 
 .source a {
   color: inherit;
+}
+ 
+/* Voorspelling: tekstvak + knop, de rest van de stap blijft verborgen tot de leerling iets schreef */
+.predict-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+ 
+.predict-answer textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  resize: vertical;
+}
+ 
+.predict-answer textarea[readonly] {
+  background: var(--bg);
+}
+ 
+.predict-answer button {
+  align-self: flex-start;
+}
+ 
+[hidden] {
+  display: none !important;
+}
+
+/* Uitlegblokje onder een simulatie: lichtgroen vak met titel "Uitleg" */
+.explain {
+  background: #e8f6f0;
+  border-left: 4px solid var(--help);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: grid;
+  gap: 25px;
+}
+
+.explain h3 {
+  margin: 0 0 -6px;   /* title stays close to the first paragraph */
+  font-size: 1rem;
+  color: var(--help);
+}
+ 
+/* Mini-simulatie waarin de leerling het blokje sleept (data-drag) */
+canvas.mini.draggable {
+  touch-action: none;   /* slepen met de vinger scrolt de pagina niet */
+}
+/* Knop die iets aan/uit zet (bv. wrijving): groen wanneer aan */
+button.active {
+  background: var(--help);
+  border-color: var(--help);
+  color: #fff;
+}
+
+/* Kijkopdracht bij een simulatie: groene rand links, zoals de groene pijl */
+.look {
+  font-weight: 700;
+  border-left: 4px solid var(--help);
+  padding-left: 10px;
 }

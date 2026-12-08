@@ -12,7 +12,7 @@
 <div class="wrap">
 
   <!-- Navigation and progress -->
-  <a class="back" href="../trillingen.html">← Terug naar het hoofdmenu</a>
+  <a class="back" href="../Intro-massaVeerSysteem.html">← Terug naar de introductie</a>
   <div class="progress" aria-label="Voortgang leerpad"><div class="progress-bar"></div></div>
 
   <header>
@@ -23,16 +23,29 @@
   <!-- 1. Example / predict -->
   <section class="block">
     <h2>Denk eerst na</h2>
-    <p>Trek een gsm aan een veer naar beneden en laat los. Duw een schommel weg. Tokkel aan een gitaarsnaar. Telkens gebeurt hetzelfde: het voorwerp gaat heen en weer, steeds opnieuw, rond de plaats waar het eerst stil hing.</p>
+    <p>Trek een blokje, met massa m, aan een veer naar beneden en laat los. Duw een schommel weg. Tokkel aan een gitaarsnaar. Telkens gebeurt hetzelfde: het voorwerp gaat heen en weer, steeds opnieuw, rond de plaats waar het eerst stil hing.</p>
     <p class="predict">Voorspel: waarom komt het voorwerp telkens terug, en waarom stopt het niet gewoon in het midden?</p>
+    <div class="predict-answer">
+      <label for="voorspelling">Schrijf je voorspelling op (minstens één volledige zin):</label>
+      <textarea id="voorspelling" rows="3" placeholder="Ik denk dat het voorwerp terugkomt omdat ..."></textarea>
+      <button type="button" class="primary">Leg mijn voorspelling vast</button>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
   </section>
 
-  <!-- 2. Mini interaction -->
+    <!-- 2. Mini simulation: watch the restoring force -->
   <section class="block">
-    <h2>Probeer het zelf</h2>
-    <div class="stage"><canvas class="mini" data-highlight="kracht" data-a="5" data-t="2" aria-label="Massa aan een veer met de terugroepende kracht als pijl"></canvas></div>
+    <h2>Kijk en ontdek</h2>
+    <div class="stage"><canvas class="mini" data-highlight="kracht" data-drag data-t="4" aria-label="Massa aan een veer met de terugroepende kracht als pijl"></canvas></div>
     <div class="buttons">
       <button id="play" class="primary" type="button">Pauze</button>
+    </div>
+    <div class="explain">
+      <h3>Uitleg</h3>
+      <p>De groene pijl is de <b>terugroepende kracht F</b>. Die kracht komt van de <b>veer</b>. Een veer wil altijd terug naar haar rustpositie: rek je ze uit of druk je ze in, dan duwt of trekt ze terug.</p>
+      <p><b>Blokje naar beneden:</b> de veer wordt uitgerekt en trekt het blokje terug omhoog. De terugroepende kracht wijst <b>naar boven</b>, naar de evenwichtsstand.</p>
+      <p><b>Blokje naar boven:</b> de veer wordt ingedrukt en duwt het blokje terug omlaag. De terugroepende kracht wijst <b>naar beneden</b>, opnieuw naar de evenwichtsstand.</p>
+      <p><b>In de evenwichtsstand</b> is de kracht 0 newton, maar het blokje heeft daar zijn grootste <b>snelheid v</b>. Daardoor schiet het door naar de andere kant, waar de veer het weer terugtrekt. Zo herhaalt de beweging zich steeds opnieuw: een <b>periodieke beweging</b>.</p>
     </div>
   </section>
 
@@ -40,16 +53,16 @@
   <section class="block definition">
     <h2>Wat is een trilling?</h2>
     <p>Een <b>trilling</b> is een beweging die zich <b>herhaalt</b>: het voorwerp gaat heen en weer rond een <b>evenwichtsstand</b>, de plaats waar het in rust zou blijven.</p>
-    <p>Hoe komt dat? Zodra je het voorwerp uit zijn evenwichtsstand haalt, werkt er een <b>terugroepende kracht</b> die het <b>terug naar de evenwichtsstand</b> trekt (de rode pijl). Hoe verder weg, hoe groter die kracht.</p>
+    <p>Hoe komt dat? Zodra je het voorwerp uit zijn evenwichtsstand haalt, werkt er een <b>terugroepende kracht</b> die het voorwerp <b>terug naar de evenwichtsstand</b> trekt (de groene pijl). Hoe verder weg het voorwerp is van de evenwichtsstand, hoe groter deze terugroepende kracht is.</p>
     <p>Die heen-en-weerbeweging kan je beschrijven met een formule: <b>y(t) = A · sin(2π · t / T)</b></p>
     <ul class="examples">
       <li><b>y(t)</b>: waar het voorwerp is op tijdstip t</li>
       <li><b>t</b>: het tijdstip waarop de positie wordt bepaald</li>
       <li><b>T</b>: de periode van de trilling (tijd voor één volledige trilling)</li>
-      <li><b>2π</b>: staat voor één volledige trilling, zoals één volle toer (360°)</li>
-      <li><b>A</b>,<b>T</b>, <b>2π*t</b>: wat die betekenen, ontdek je in de volgende stappen</li>
+      <li><b>2π</b>: staat voor één volledige trilling, zoals één volle toer (360°) op een cirkel</li>
     </ul>
-    <p>In de evenwichtsstand is de kracht 0, maar het voorwerp heeft daar zijn grootste snelheid. Door zijn <b>traagheid</b> schiet het erdoor, en aan de andere kant trekt de kracht het weer terug. Zo blijft het heen en weer gaan.</p>
+    <p><b>Wat deze symbolen precies betekenen ontdek je in de volgende stappen van het leerpad</b></p>
+    <p>Wanneer het voorwerp de evenwichtslijn benadert, wordt de terugroepende kracht het kleinst. Terug op de positie waar het normaal in rust zou blijven, is deze kracht zelfs nul newton. Maar omdat het nog een snelheid bezit schiet het voorwerp door naar de andere kant van de evenwichtslijn. De terugroepende kracht blijft het voorwerp naar de evenwichtspositie trekken maar verandert nu van zin. Zo blijft de op-en-neer beweging  verdergaan.</p>
     <p class="warning">Elk voorwerp met een terugroepende kracht naar een evenwichtsstand kan trillen: een veer, een schommel, een snaar, je trommelvlies, de vering van een auto.</p>
   </section>
 
@@ -99,7 +112,7 @@
   <!-- 5. Previous / next -->
   <nav class="nav">
     <a class="btn" href="../index.html">← Terug naar Trillingen</a>
-    <a class="btn primary" href="stap2-uitwijking.html">Volgende: uitwijking →</a>
+    <a class="btn primary" href="stap2-evenwicht.html">Volgende: evenwichtsstand →</a>
   </nav>
 
 </div>
