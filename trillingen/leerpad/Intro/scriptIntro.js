@@ -229,8 +229,6 @@ function checkAnswer(){
   const ok = looksLikeSentence(answerBox.value.trim());
   nextBtn.classList.toggle('locked', !ok);
   nextBtn.setAttribute('aria-disabled', ok ? 'false' : 'true');
-  hint.textContent = ok ? 'Top! Je mag verder naar stap 1.' : 'Schrijf minstens één echte zin over wat je ziet om verder te gaan.';
-  hint.classList.toggle('ok', ok);
   try { localStorage.setItem('leerpad-start-antwoord', answerBox.value); } catch (e) { /* storage not available: no problem */ }
 }
  

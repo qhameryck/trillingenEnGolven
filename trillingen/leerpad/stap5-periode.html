@@ -23,20 +23,32 @@
   <!-- 1. Example / predict -->
   <section class="block">
     <h2>Denk eerst na</h2>
-    <p>Op de kermis duurt één keer heen en terug van het schommelschip ongeveer 7 seconden. Je hart klopt in rust ongeveer één keer per seconde. Een gitaarsnaar gaat honderden keren per seconde heen en weer.</p>
-    <p class="predict">Voorspel: waar zie je op de grafiek hoe lang één keer heen en terug duurt?</p>
+    <p>Je hebt gezien dat het blokje steeds dezelfde beweging herhaalt: vanuit de hoogste stand zakt het naar de laagste stand en komt het weer terug naar boven. Daarna begint dezelfde beweging opnieuw. Hang je een ander blokje aan een andere veer, dan kan die beweging <b>trager</b> of <b>sneller</b> verlopen.</p>
+    <p class="predict">Voorspel: waar zie je op de grafiek hoe lang één keer op en neer duurt? En hoe ziet de grafiek eruit als het blokje sneller op en neer gaat?</p>
+    <div class="predict-answer">
+      <label for="voorspelling">Schrijf je voorspelling op (minstens één volledige zin):</label>
+      <textarea id="voorspelling" rows="3" placeholder="Ik denk dat je op de grafiek..."></textarea>
+      <button type="button" class="primary">Leg mijn voorspelling vast</button>
+      <p class="feedback" aria-live="polite"></p>
+    </div>
   </section>
 
   <!-- 2. Mini interaction -->
   <section class="block">
     <h2>Probeer het zelf</h2>
-    <div class="stage"><canvas class="mini" data-highlight="periode" data-a="5" data-t="2" aria-label="Massa aan een veer met de periode aangeduid tussen twee toppen"></canvas></div>
+    <p class="look">Klopt je voorspelling? Volg het blokje van zijn hoogste stand tot het daar weer is, en kijk tegelijk naar de grafiek. Schuif daarna de periode naar links en naar rechts: wat gebeurt er met de afstand tussen de grijze stippellijntjes aan de toppen?</p>
+    <div class="stage"><canvas class="mini" data-highlight="periode toppen" data-a="5" data-t="2" aria-label="Massa aan een veer met de periode aangeduid tussen twee toppen"></canvas></div>
     <div class="ctl">
       <label for="sT">Periode T <output id="oT">2,0 s</output></label>
       <input id="sT" type="range" min="0.5" max="4" step="0.1" value="2">
     </div>
     <div class="buttons">
       <button id="play" class="primary" type="button">Pauze</button>
+    </div>
+    <div class="explain">
+      <h3>Uitleg</h3>
+      <p>Telkens als het blokje in zijn hoogste stand is, tekent de grafiek een <b>top</b>. Eén keer op en neer is dus het stuk grafiek van <b>een top tot de volgende top</b>. De tijd daartussen lees je af op de tijdas: dat is de <b>periode T</b>, de groene pijl.</p>
+      <p>Gaat het blokje sneller op en neer, dan liggen de toppen <b>dichter bij elkaar</b>: T is kleiner. Gaat het trager, dan liggen ze verder uit elkaar: T is groter. De toppen worden daarbij niet hoger of lager.</p>
     </div>
   </section>
 
@@ -49,7 +61,7 @@
       <span data-part="y">y(t)</span> = <span data-part="A">A</span> · <span data-part="sin">sin</span>(<span data-part="w">2π · <span data-part="t">t</span> / <span data-part="T">T</span></span>)
     </p>
 
-    <p>De <b>periode T</b> is de tijd voor <b>één volledige trilling</b>: heen én terug, tot het voorwerp weer op dezelfde plaats is en in dezelfde richting beweegt.</p>
+    <p>De <b>periode</b> is de tijd die nodig is voor het object om de volledige trillingscyclus te doorlopen. In één periode beweegt het object heen en terug, tot het weer op dezelfde plaats is en in dezelfde richting beweegt als bij de start van je meting.</p>
     <p>Op de grafiek is dat de tijd tussen <b>twee toppen</b> (of twee dalen) die elkaar volgen.</p>
     <p>Symbool: <b>T</b> · eenheid: <b>s</b></p>
     <p class="warning">Let op: van een top tot het volgende dal is maar een <b>halve</b> trilling (T/2).</p>

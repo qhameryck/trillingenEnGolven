@@ -25,7 +25,7 @@ function fmt(x, d) {
 function fmtM(cm, d = 3) {
   return fmt(cm / 100, d);
 }
-
+ 
 // read a CSS variable from :root
 function css(name){
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -133,7 +133,7 @@ function startMini(canvas){
   let mode = draggable ? 'rest' : 'free';
   let dragY = 0;                                         // cm, position while dragging
   let layout = null;                                     // geometry of the last frame, needed to hit the mass with the pointer
-
+ 
   // friction (damping): the amplitude decreases a little every frame until the mass hangs still in the equilibrium position
   let damping = false;
   let Astart = A;                                        // amplitude to go back to when friction is switched off again
@@ -195,6 +195,9 @@ function startMini(canvas){
     ctx.beginPath(); ctx.moveTo(8, g.midY); ctx.lineTo(gx0, g.midY); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = c.mass; ctx.fillRect(cx-mw/2, my-mh/2, mw, mh);
     }
+ 
+    // optional: dotted vertical lines at the tops (drawn before the trace, so the trace stays on top)
+    if (has('toppen') && mode === 'free') highlightToppen(c, g, gx0, gx1, top, bottom, tStart);
  
     // trace
     ctx.save(); ctx.beginPath(); ctx.rect(gx0, top-2, gx1-gx0, bottom-top+4); ctx.clip();
@@ -263,7 +266,7 @@ function startMini(canvas){
   // kracht: the restoring force on the mass, always pointing to the equilibrium position (F = -k·y)
     // shortLabel = true when the y arrow is drawn too: then the label is just "F", so it does not cover the y arrow
   function highlightKracht(g, cx, mw, mh, y, my, shortLabel = false){
-
+ 
     if (Math.abs(y) < 0.3) return;                     // in the equilibrium position the force is 0
     // px, proportional to y: the arrow points to the equilibrium position and stops 5 px before it, so it never crosses the line
     const length = (g.midY - my) - Math.sign(g.midY - my) * 5;
@@ -291,7 +294,7 @@ function startMini(canvas){
     const disp = css('--disp');
     ctx.strokeStyle = disp; ctx.fillStyle = disp; ctx.lineWidth = 3;
     ctx.font = '700 13px ' + css('--body');
-
+ 
     // arrow right of the mass: from the equilibrium line to the height of the mass
     const ax = cx + mw/2 + 16;
     arrow(ctx, ax, g.midY, ax, my, 10);
@@ -326,6 +329,23 @@ function startMini(canvas){
     const ax = cx - mw/2 - 14;
     arrow(ctx, ax, g.midY, ax, yTop);
     ctx.textAlign = 'right'; ctx.fillText('A', ax - 5, (g.midY + yTop)/2 + 4); ctx.textAlign = 'left';
+  }
+ 
+  // toppen: thin dotted vertical line at every top, so students see where the tops fall in time
+  // past tops come from the trace itself (correct even after T changed), future tops are predicted with the current T
+  function highlightToppen(c, g, gx0, gx1, top, bottom, tStart){
+    const back = ((phase - Math.PI/2) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI);   // rad since the last top
+    const tLast = t - back * T / (2*Math.PI);                                       // s, time of the last top
+    const times = findPeaks().map(p => p.t);
+    for (let tp = tLast + T; tp <= tStart + WINDOW; tp += T) times.push(tp);
+    ctx.save(); ctx.setLineDash([2,4]); ctx.strokeStyle = c.eq; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const tp of times){
+      const X = g.tx(tp);
+      if (X < gx0 || X > gx1) continue;
+      ctx.moveTo(X, top); ctx.lineTo(X, bottom);
+    }
+    ctx.stroke(); ctx.restore();
   }
  
   // periode: double arrow between the last two peaks of the trace
@@ -499,6 +519,7 @@ function giveFeedback(q, ok, text){
   fb.textContent = text;
   fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
   if (ok) q.dataset.solved = 'true';
+  if (ok && q.hasAttribute('data-gate')) openGate();     // gate question answered correctly: show the rest of the step
   checkAllSolved();
 }
  
@@ -656,3 +677,23 @@ if (predictBox) {
 }
  
  
+
+
+// Question first: a question with data-gate must be answered correctly before the rest of the step appears ===========================
+
+const gateQuestion = document.querySelector('.question[data-gate]');
+const gateRest = [];                                      // everything after the section with the gate question
+if (gateQuestion) {
+  let el = gateQuestion.closest('section').nextElementSibling;
+  while (el) { gateRest.push(el); el = el.nextElementSibling; }
+  // already answered correctly before in this browser: show everything immediately
+  let passed = null;
+  try { passed = localStorage.getItem('leerpad-poort-' + step); } catch (e) { /* storage not available */ }
+  if (!passed) gateRest.forEach(r => r.hidden = true);
+}
+
+function openGate(){
+  try { localStorage.setItem('leerpad-poort-' + step, 'true'); } catch (e) { /* storage not available: no problem */ }
+  gateRest.forEach(r => r.hidden = false);
+  window.dispatchEvent(new Event('resize'));              // canvases were hidden (size 0): let them redraw at their real size
+}

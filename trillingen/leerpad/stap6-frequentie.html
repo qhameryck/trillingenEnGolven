@@ -22,34 +22,21 @@
 
 
 
-    <!-- 1. Observe: hearing test, the tone rises in frequency -->
+    <!-- Observe 1: from the hearing test to the mass-spring system -->
   <section class="block">
-    <h2>Luister en ontdek</h2>
-    <p>Zet je oortjes in en zet het volume <b>niet te luid</b>. Start het filmpje. Je hoort een toon die steeds verandert, en onderaan zie je een getal in <b>Hz</b>.</p>
-    <p>Pauzeer zodra je de toon niet meer hoort, en noteer het getal.</p>
-    <div class="video">
-      <video src="media/frequentie.mp4" controls playsinline preload="metadata"></video>
-    </div>
-    <p class="source">Bron: <a href="https://www.youtube.com/watch?v=zUmbmssqHOY" target="_blank" rel="noopener">How Old Are Your Ears ? Hearing Test</a>, 1nnov TV, YouTube. Fragment 0:31–2:00. Geraadpleegd op 4 december 2026.</p>
-    <p class="warning">Let op: dit is <b>geen echte gehoortest</b>. Het resultaat hangt af van je oortjes, je volume en je computer. Hoor je de toon vroeger niet meer dan je buur? Dan zegt dat niets over je gehoor.</p>
-    <p class="predict">Wat gebeurt er met de toon als het getal in Hz groter wordt? Wat denk je dat dat getal betekent?</p>
-  </section>
-
-    <!-- Bridge: from the hearing test to the mass-spring system -->
-  <section class="block">
-    <h2>Wat betekent dat getal in Hz?</h2>
-    <p>Elk geluid ontstaat doordat iets <b>trilt</b>. Het getal in <b>Hz</b> zegt <b>hoe vaak per seconde</b> dat gebeurt. Bij 4670 Hz is dat 4670 keer per seconde: veel te snel om te zien, maar je hoort het wel. Hoe meer trillingen per seconde, hoe <b>hoger</b> de toon.</p>
-    <p>Een massa aan een veer trilt veel <b>trager</b>. Kijk naar de drie massa's in het filmpje: ze trillen allemaal, maar niet even vaak.</p>
+    <h2>Wat betekent dat, frequentie?</h2>
+    <p>In de vorige stap mat je hoe lang één trilling duurt: de periode T. Je kan het ook omgekeerd bekijken: hoeveel volledige trillingen maakt het blokje in <b>één seconde</b>? Dat getal heet de <b>frequentie</b>.</p>
+    <p>Kijk naar de drie massa's in het filmpje: ze trillen allemaal, maar niet even vaak per seconde.</p>
     <div class="video">
       <video src="media/massas_veren.mp4" controls playsinline preload="metadata"></video>
     </div>
     <p class="source">Bron: <a href="https://www.youtube.com/watch?v=TFrhNw46vw0" target="_blank" rel="noopener">Oscillating Masses on a Spring</a>, Prof. Liepe's Physics Demonstrations, YouTube. Beelden © 2000 Cornell University. Geraadpleegd op 4 december 2026.</p>
-    <div class="question" data-type="choice" data-correct="a">
-      <p class="q">Kijk 10 seconden naar het filmpje. Welke massa maakt de meeste trillingen, en heeft dus de grootste frequentie?</p>
+    <div class="question" data-type="choice" data-correct="a" data-gate>
+      <p class="q">Kijk 10 seconden naar het filmpje. Welke massa maakt de meeste trillingen, en heeft dus de grootste frequentie? <i>(Beantwoord deze vraag juist om verder te gaan.)</i></p>
       <div class="options">
-        <button type="button" data-value="a" data-feedback="Juist! De lichtste massa (links) gaat het vaakst op en neer. Meer trillingen per seconde = een grotere frequentie.">De lichte massa links</button>
-        <button type="button" data-value="b" data-feedback="Niet juist. Tel eens hoe vaak de middelste op en neer gaat, en vergelijk met de linkse. Welke gaat het vaakst?">De middelste massa</button>
-        <button type="button" data-value="c" data-feedback="Niet juist. De zware massa rechts beweegt het traagst: ze maakt het minst trillingen per seconde, dus haar frequentie is het kleinst.">De zware massa rechts</button>
+        <button type="button" data-value="a" data-feedback="Juist! De massa links gaat het vaakst op en neer. Meer trillingen per seconde = een grotere frequentie.">De massa links</button>
+        <button type="button" data-value="b" data-feedback="Niet juist. Tel eens hoe vaak de middelste op en neer gaat, en vergelijk met de linkse. Welke gaat het vaakst?">De massa in het midden</button>
+        <button type="button" data-value="c" data-feedback="Niet juist. De massa rechts gaat het traagst op en neer: ze maakt het minst trillingen per seconde, dus haar frequentie is het kleinst.">De massa rechts</button>
         <button type="button" data-value="d" data-feedback="Niet juist. Ze trillen wel allemaal, maar niet even vaak. Kijk naar de linkse en de rechtse: welke gaat sneller op en neer?">Ze trillen allemaal even vaak</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
@@ -60,13 +47,20 @@
   <!-- 2. Mini interaction -->
   <section class="block">
     <h2>Probeer het zelf</h2>
-    <div class="stage"><canvas class="mini" data-highlight="frequentie" data-a="5" data-t="2" aria-label="Massa aan een veer met het aantal trillingen in één seconde aangeduid"></canvas></div>
+    <p class="look">Tel hoeveel keer het blokje op en neer gaat binnen de groene seconde. Schuif daarna de periode kleiner en groter: hoeveel trillingen passen er nu in één seconde?</p>
+    <div class="stage"><canvas class="mini" data-highlight="frequentie toppen" data-a="5" data-t="2" aria-label="Massa aan een veer met het aantal trillingen in één seconde aangeduid"></canvas></div>
     <div class="ctl">
       <label for="sT">Periode T <output id="oT">2,0 s</output></label>
       <input id="sT" type="range" min="0.5" max="4" step="0.1" value="2">
     </div>
     <div class="buttons">
       <button id="play" class="primary" type="button">Pauze</button>
+    </div>
+    <div class="explain">
+      <h3>Uitleg</h3>
+      <p>De <b>frequentie f</b> zegt hoeveel volledige trillingen er in <b>één seconde</b> passen. Bij T = 2 s duurt één trilling 2 seconden: in één seconde past dus maar een <b>halve</b> trilling, f = 0,5 Hz.</p>
+      <p>Maak je T kleiner, dan duurt één trilling korter en passen er <b>meer</b> trillingen in één seconde: f wordt groter. Bij T = 0,5 s passen er 2 trillingen in een seconde, f = 2 Hz.</p>
+      <p>Periode en frequentie zeggen dus hetzelfde, maar omgekeerd: T vertelt hoe lang <b>één</b> trilling duurt, f vertelt hoeveel trillingen er <b>per seconde</b> zijn.</p>
     </div>
   </section>
 
@@ -75,7 +69,7 @@
     <h2>Wat is de frequentie?</h2>
 
     <!-- Formula: always the same, data-focus decides which parts are circled -->
-    <p class="formula-bar" data-focus="f">
+    <p class="formula-bar" data-related="T">
       <span data-part="y">y(t)</span> = <span data-part="A">A</span> · <span data-part="sin">sin</span>(<span data-part="w">2π · <span data-part="t">t</span> / <span data-part="T">T</span></span>)
     </p>
 
@@ -84,10 +78,10 @@
     <p>Je berekent ze uit de periode: <b>f = 1 / T</b>. Hoe korter de periode, hoe groter de frequentie.</p>
     <p>Symbool: <b>f</b> · eenheid: <b>hertz (Hz)</b>, waarbij 1 Hz = 1 trilling per seconde</p>
     <ul class="examples">
-      <li>Je hartslag in rust: ongeveer 1 Hz</li>
-      <li>Een nummer van 120 BPM: 2 Hz</li>
-      <li>Een lage bastoon: ongeveer 50 Hz</li>
-      <li>De hoogste toon die jongeren horen: ongeveer 18 000 Hz</li>
+      <li>Je hartslag in rust: ongeveer f = 1 Hz</li>
+      <li>Een nummer van 120 BPM: f = 2 Hz</li>
+      <li>Een lage bastoon: ongeveer f = 50 Hz</li>
+      <li>De hoogste toon die jongeren horen: ongeveer f = 18 000 Hz</li>
     </ul>
   </section>
 
