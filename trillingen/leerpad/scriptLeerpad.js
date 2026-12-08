@@ -260,7 +260,7 @@ function startMini(canvas){
     // labels: angle and part of the vibration
     ctx.fillStyle = c.help; ctx.font = '700 13px ' + css('--body'); ctx.textAlign = 'center';
     ctx.fillText('ω·t = ' + fmt(angle, 2) + ' rad (' + degrees + '°)', cx, g.midY - radius - 10);
-    ctx.fillText(fmt(angle / (2*Math.PI), 2).replace(/^0,00$/, '0') + ' van een trilling', cx, g.midY + radius + 22);
+    ctx.fillText(Math.round(angle / (2*Math.PI) * 100) + ' % van een volledige cirkel', cx, g.midY + radius + 22);
     ctx.textAlign = 'left';
   }
  
