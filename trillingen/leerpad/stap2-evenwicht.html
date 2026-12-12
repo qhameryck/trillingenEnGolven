@@ -35,7 +35,7 @@
 
   <!-- 2. Mini interaction -->
   <section class="block">
-    <h2>Probeer het zelf</h2>
+    <h2>Kijk en ontdek</h2>
     <div class="stage"><canvas class="mini" data-highlight="evenwicht kracht" data-drag data-t="5" aria-label="Massa aan een veer met de evenwichtsstand aangeduid"></canvas></div>
     <div class="buttons">
       <button id="play" class="primary" type="button">Pauze</button>
@@ -48,6 +48,30 @@
     <p>De <b>evenwichtsstand</b> is de plaats waar het voorwerp, wanneer het voorwerp in <b>rust</b> is, blijft hangen. Daar is de terugroepende kracht 0 newton en is er <b>geen uitwijking</b>.</p>
     <p>Op een grafiek kunnen we dit voorstellen met een evenwichtslijn. In bovenstaande voorbeeld is dit de horizontale lijn op y= 0 m. De trilling gebeurt symmetrisch rond die lijn, evenveel erboven als eronder.</p>
     <p class="warning">De evenwichtslijn hoeft niet noodzakelijk op y= 0 m te liggen. Maar ze ligt wel altijd op de symmetrie-as van de trillingsgrafiek. (zie oefenvraag 1)</p>
+  </section>
+
+  <!-- Misconceptions (after the definition, before the exercises): one .misc-item per wrong idea -->
+  <section class="block misconception">
+    <h2>Veelgemaakte denkfouten <span class="badge-misc">Misconcepties</span></h2>
+    <p>Lees elke bewering. Denk eerst zelf na of ze klopt, en klik dan om te controleren.</p>
+
+    <div class="misc-item">
+      <p class="claim">"De evenwichtsstand is het laagste punt van de beweging."</p>
+      <details>
+        <summary>Klopt dit? Kijk in de simulatie hierboven hoe ver het blokje onder en boven de evenwichtsstand gaat.</summary>
+        <p><b>Nee.</b> Het laagste punt is de plaats waar het blokje omkeert. De evenwichtsstand ligt precies <b>in het midden</b>: het blokje gaat er evenver boven als onder.</p>
+        <p>Het is de plaats waar het blokje zou blijven hangen als het in rust is.</p>
+      </details>
+    </div>
+
+    <div class="misc-item">
+      <p class="claim">"In de evenwichtsstand staat het blokje altijd stil."</p>
+      <details>
+        <summary>Klopt dit? Kijk wat het blokje doet als het door de evenwichtsstand gaat.</summary>
+        <p><b>Nee.</b> Alleen als het blokje <b>in rust</b> is, hangt het daar stil. Tijdens de trilling gaat het blokje er net het <b>snelst</b> doorheen.</p>
+        <p>Bij elke trilling komt het blokje twee keer door de evenwichtsstand: één keer op weg naar beneden en één keer op weg naar boven.</p>
+      </details>
+    </div>
   </section>
 
   <!-- 3. Exercises -->
@@ -72,6 +96,7 @@
 
     <div class="question" data-type="choice" data-correct="b">
       <p class="q">3. Hoe vaak gaat het voorwerp door de evenwichtsstand tijdens één volledige trilling?</p>
+      <p><b>Tip:</b> Kijk naar de grafiek in oefening 2</p>
       <div class="options">
         <button type="button" data-value="a" data-feedback="Niet juist. Het gaat erdoor op weg naar beneden én op weg naar boven.">1 keer</button>
         <button type="button" data-value="b" data-feedback="Juist! Eén keer naar beneden en één keer naar boven. Op de grafiek: twee snijpunten met de evenwichtslijn per trilling.">2 keer</button>
@@ -83,7 +108,7 @@
     <div class="question" data-type="choice" data-correct="a">
       <p class="q">4. Wat is de uitwijking in de evenwichtsstand?</p>
       <div class="options">
-        <button type="button" data-value="a" data-feedback="Juist! De uitwijking meet je vanaf de evenwichtsstand, dus daar is ze 0.">0</button>
+        <button type="button" data-value="a" data-feedback="Juist! De uitwijking meet je vanaf de evenwichtsstand, dus daar is ze 0 m.">0</button>
         <button type="button" data-value="b" data-feedback="Niet juist. Bij de amplitude is het voorwerp het verst van de evenwichtsstand.">Gelijk aan de amplitude</button>
         <button type="button" data-value="c" data-feedback="Niet juist. Voor elke trilling is de uitwijking 0 in de evenwichtsstand, want je meet vanaf daar.">Dat hangt af van de veer</button>
       </div>

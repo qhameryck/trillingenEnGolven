@@ -15,20 +15,21 @@
   <a class="back" href="../trillingen.html">← Terug naar Trillingen</a>
   <header>
     <h1>Schommelschip op de kermis</h1>
-    <p class="sub">Het schip schommelt heen en weer rond het laagste punt. Verander de maximale hoek en de periode, en kijk wat er met de beweging en de grafiek gebeurt.</p>
+    <p class="sub">Het schip schommelt heen en weer rond het laagste punt. Wat hier harmonisch varieert, is de hoek θ van de arm met de evenwichtsstand. Sleep het schip opzij en laat los. Verander daarna de maximale hoek en de periode, en kijk wat er met de beweging en de grafiek gebeurt.</p>
   </header>
 
-  <div class="formula" aria-live="polite">y(t) = A · sin(2π · t / T) &nbsp;&nbsp;  </div>
+  <div class="formula"><span class="formula-name">Algemeen functievoorschrift</span>θ(t) = θmax · sin(2π · t / T)</div>
 
-  <div class="formula" aria-live="polite">θ(t) = <b id="fTheta">15</b>° · sin(2π · t / <b id="fT">6,0</b> s) &nbsp;&nbsp; f = 1/T = <b id="fF">0,17</b> Hz</div>
+  <div class="formula" aria-live="polite"><span class="formula-name">Functievoorschrift van deze trilling</span>θ(t) = <b id="fTheta">0,26</b> rad · sin(2π · t / <b id="fT">6,0</b> s) &nbsp;&nbsp; f = 1/T = <b id="fF">0,17</b> Hz</div>
 
   <div class="stage"><canvas id="cv" aria-label="Animatie van een schommelschip met de bijhorende hoek-tijdgrafiek"></canvas></div>
 
   <div class="controls">
+    <!-- row 1: the two parameters + what you read off -->
     <div class="ctl">
-      <label for="sTheta">Maximale hoek θmax <output id="oTheta">15°</output></label>
+      <label for="sTheta">Amplitude θmax <output id="oTheta">0,26 rad (15°)</output></label>
       <input id="sTheta" type="range" min="2" max="20" step="1" value="15">
-      <small>Hoe ver het schip maximaal uitzwaait (de amplitude).</small>
+      <small>De maximale uitwijking: de grootste hoek θ die de arm maakt met de evenwichtsstand.</small>
     </div>
     <div class="ctl">
       <label for="sT">Periode T <output id="oT">6,0 s</output></label>
@@ -36,17 +37,33 @@
       <small>Hoe lang één volledige schommeling (heen en terug) duurt.</small>
     </div>
     <div class="ctl">
+      <span class="ctl-title">Meetwaarden</span>
+      <div class="readout"><span>t = <b id="rt">0,00</b> s</span><span>θ = <b id="rTheta">0,00</b> rad</span><span>v = <b id="rv">0,0</b> m/s</span></div>
+    </div>
+
+    <!-- row 2: play, what is shown, friction -->
+    <div class="ctl row2">
+      <span class="ctl-title">Afspelen</span>
       <div class="buttons">
         <button id="play" class="primary" type="button">Pauze</button>
-        <button id="clear" type="button">Wis grafiek</button>
-        <select id="speed" aria-label="Snelheid">
-          <option value="1">Snelheid 1×</option>
-          <option value="2">Snelheid 2×</option>
-          <option value="0.5">Snelheid ½×</option>
-        </select>
+        <button id="clear" type="button">Opnieuw</button>
       </div>
-      <label class="check" for="help"><input id="help" type="checkbox" checked> Toon θmax en T</label>
-      <div class="readout"><span>t = <b id="rt">0,00</b> s</span><span>θ = <b id="rTheta">0,0</b>°</span></div>
+      <select id="speed" aria-label="Snelheid">
+        <option value="1">Snelheid 1×</option>
+        <option value="2">Snelheid 2×</option>
+        <option value="0.5">Snelheid ½×</option>
+      </select>
+    </div>
+    <div class="ctl row2">
+      <span class="ctl-title">Tonen</span>
+      <label class="check" for="showTheta"><input id="showTheta" type="checkbox" checked> θmax op de tekening</label>
+      <label class="check" for="showT"><input id="showT" type="checkbox" checked> T op de grafiek</label>
+      <label class="check" for="showV"><input id="showV" type="checkbox" checked> <span class="swatch vel"></span> Snelheid v (rakend aan de cirkelbaan)</label>
+    </div>
+    <div class="ctl row2">
+      <span class="ctl-title">Wrijving</span>
+      <div class="buttons"><button id="damp" type="button">Wrijving: uit</button></div>
+      <small>Met wrijving wordt de amplitude elke schommeling een beetje kleiner (gedempte trilling).</small>
     </div>
   </div>
 </div>

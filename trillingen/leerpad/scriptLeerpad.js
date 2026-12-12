@@ -520,6 +520,7 @@ function giveFeedback(q, ok, text){
   fb.textContent = text;
   fb.className = 'feedback ' + (ok ? 'ok' : 'bad');
   if (ok) q.dataset.solved = 'true';
+  if (ok) saveAnswer(q, text);                            // remember the correct answer in this browser
   if (ok && q.hasAttribute('data-gate')) openGate();     // gate question answered correctly: show the rest of the step
   checkAllSolved();
 }
@@ -597,6 +598,7 @@ function checkAllSolved(){
   const allSolved = [...questions].every(q => q.dataset.solved === 'true');
   if (!allSolved) return;
   document.querySelector('.done').hidden = false;
+  unlockNext();                                           // all exercises solved: the "Volgende" button may be used
   try { localStorage.setItem('leerpad-stap-' + step, 'done'); } catch (e) { /* storage not available: no problem */ }
  
   // last step (eindcheck) solved: unlock the simulations (same key as in ../scriptUnlock.js)
@@ -699,3 +701,77 @@ function openGate(){
   window.dispatchEvent(new Event('resize'));              // canvases were hidden (size 0): let them redraw at their real size
 }
  
+
+
+// Remember correct answers: when the student comes back, the solved exercises are filled in again ===================================
+
+const answersKey = 'leerpad-antwoorden-' + step;
+
+// read all saved answers of this step: { "0": { value: ..., text: ... }, "2": {...} } (key = number of the question on the page)
+function loadAnswers(){
+  try { return JSON.parse(localStorage.getItem(answersKey)) || {}; } catch (e) { return {}; }
+}
+
+// save one correct answer: what the student chose or typed, and the feedback text
+function saveAnswer(q, text){
+  const index = [...questions].indexOf(q);
+  let value = null;
+  if (q.dataset.type === 'choice') value = q.querySelector('.options button.right')?.dataset.value;
+  if (q.dataset.type === 'number' || q.dataset.type === 'text') value = q.querySelector('input').value;
+  if (q.dataset.type === 'click') value = q.querySelector('canvas.graph').marker?.t;
+  const saved = loadAnswers();
+  saved[index] = { value, text };
+  try { localStorage.setItem(answersKey, JSON.stringify(saved)); } catch (e) { /* storage not available: no problem */ }
+}
+
+// put a saved answer back on the page, exactly as if the student just answered it
+function restoreAnswer(q, answer){
+  if (q.dataset.type === 'choice') {
+    q.querySelector('.options button[data-value="' + answer.value + '"]')?.classList.add('right');
+  }
+  if (q.dataset.type === 'number' || q.dataset.type === 'text') {
+    q.querySelector('input').value = answer.value;
+  }
+  if (q.dataset.type === 'click' && answer.value != null) {
+    const canvas = q.querySelector('canvas.graph');
+    const layout = drawGraph(canvas);
+    const y = layout.A * Math.sin(2*Math.PI*answer.value/layout.T);
+    canvas.marker = { t: answer.value, y, ok: true };
+    drawGraph(canvas, canvas.marker);
+  }
+  giveFeedback(q, true, answer.text);
+}
+
+
+// Exercises first: the "Volgende" button stays locked until every exercise of this step is solved ===================================
+
+const nextLink = document.querySelector('.nav .btn.primary');
+const nextHint = document.createElement('p');            // short message, only shown when the student clicks the locked button
+nextHint.className = 'nav-hint';
+nextHint.hidden = true;
+nextHint.textContent = 'Los eerst alle oefeningen juist op om naar de volgende stap te gaan.';
+
+if (nextLink && questions.length) {
+  document.querySelector('.nav').after(nextHint);
+  nextLink.classList.add('locked');
+  nextLink.setAttribute('aria-disabled', 'true');
+  nextLink.addEventListener('click', e => {
+    if (!nextLink.classList.contains('locked')) return;
+    e.preventDefault();
+    nextHint.hidden = false;
+    // bring the student to the first exercise that is not solved yet
+    const open = [...questions].find(q => q.dataset.solved !== 'true');
+    if (open) open.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
+function unlockNext(){
+  if (!nextLink) return;
+  nextLink.classList.remove('locked');
+  nextLink.setAttribute('aria-disabled', 'false');
+  nextHint.hidden = true;
+}
+
+// fill in the answers that were already correct (this also unlocks "Volgende" when everything was solved)
+const savedAnswers = loadAnswers();
+questions.forEach((q, i) => { if (savedAnswers[i]) restoreAnswer(q, savedAnswers[i]); });

@@ -15,20 +15,21 @@
   <a class="back" href="../trillingen.html">← Terug naar Trillingen</a>
   <header>
     <h1>Massa-veersysteem</h1>
-    <p class="sub">Kijk hoe de beweging van de massa de grafiek tekent. Verander de amplitude en de periode, en zie wat er gebeurt.</p>
+    <p class="sub">Sleep de massa omhoog of omlaag en laat los. Kijk hoe de beweging de grafiek tekent. Verander daarna de amplitude en de periode, en zie wat er gebeurt.</p>
   </header>
 
-  <div class="formula" aria-live="polite">y(t) = A · sin(2π · t / T) &nbsp;&nbsp;  </div>
+  <div class="formula"><span class="formula-name">Algemeen functievoorschrift</span>y(t) = A · sin(2π · t / T)</div>
   
-  <div class="formula" aria-live="polite">y(t) = <b id="fA">5,0</b> cm · sin(2π · t / <b id="fT">2,0</b> s) &nbsp;&nbsp; f = 1/T = <b id="fF">0,50</b> Hz</div>
+  <div class="formula" aria-live="polite"><span class="formula-name">Functievoorschrift van deze trilling</span>y(t) = <b id="fA">0,050</b> m · sin(2π · t / <b id="fT">2,0</b> s) &nbsp;&nbsp; f = 1/T = <b id="fF">0,50</b> Hz</div>
 
   <div class="stage"><canvas id="cv" aria-label="Animatie van een massa aan een veer met de bijhorende uitwijking-tijdgrafiek"></canvas></div>
 
   <div class="controls">
+    <!-- row 1: the two parameters + what you read off -->
     <div class="ctl">
-      <label for="sA">Amplitude A <output id="oA">5,0 cm</output></label>
+      <label for="sA">Amplitude A <output id="oA">0,050 m</output></label>
       <input id="sA" type="range" min="1" max="10" step="0.5" value="5">
-      <small>Hoe ver de massa maximaal van de evenwichtslijn gaat.</small>
+      <small>De maximale uitwijking y: hoe ver de massa maximaal boven of onder de evenwichtsstand komt (verticaal).</small>
     </div>
     <div class="ctl">
       <label for="sT">Periode T <output id="oT">2,0 s</output></label>
@@ -36,17 +37,34 @@
       <small>Hoe lang één volledige trilling (heen en terug) duurt.</small>
     </div>
     <div class="ctl">
+      <span class="ctl-title">Meetwaarden</span>
+      <div class="readout"><span>t = <b id="rt">0,00</b> s</span><span>y = <b id="ry">0,000</b> m</span><span>v = <b id="rv">0,00</b> m/s</span></div>
+    </div>
+
+    <!-- row 2: play, what is shown, friction -->
+    <div class="ctl row2">
+      <span class="ctl-title">Afspelen</span>
       <div class="buttons">
         <button id="play" class="primary" type="button">Pauze</button>
-        <button id="clear" type="button">Wis grafiek</button>
-        <select id="speed" aria-label="Snelheid">
-          <option value="1">Snelheid 1×</option>
-          <option value="0.5">Snelheid ½×</option>
-          <option value="0.25">Snelheid ¼×</option>
-        </select>
+        <button id="clear" type="button">Opnieuw</button>
       </div>
-      <label class="check" for="help"><input id="help" type="checkbox" checked> Toon A en T op de grafiek</label>
-      <div class="readout"><span>t = <b id="rt">0,00</b> s</span><span>y = <b id="ry">0,0</b> cm</span></div>
+      <select id="speed" aria-label="Snelheid">
+        <option value="1">Snelheid 1×</option>
+        <option value="0.5">Snelheid ½×</option>
+        <option value="0.25">Snelheid ¼×</option>
+      </select>
+    </div>
+    <div class="ctl row2">
+      <span class="ctl-title">Tonen</span>
+      <label class="check arrow-check" for="help"><input id="help" type="checkbox" checked> A en T op de grafiek</label>
+      <label class="check arrow-check" for="showV"><input id="showV" type="checkbox"> <span class="swatch vel"></span> Snelheid v</label>
+      <label class="check arrow-check" for="showF"><input id="showF" type="checkbox"> <span class="swatch force"></span> Kracht F van de veer</label>
+      <small>Hoe lang een pijl is, toont hoe groot de snelheid of de kracht is.</small>
+    </div>
+    <div class="ctl row2">
+      <span class="ctl-title">Wrijving</span>
+      <div class="buttons"><button id="damp" type="button">Wrijving: uit</button></div>
+      <small>Met wrijving wordt de amplitude elke trilling een beetje kleiner (gedempte trilling).</small>
     </div>
   </div>
 </div>

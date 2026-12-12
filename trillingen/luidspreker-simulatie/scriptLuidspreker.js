@@ -3,6 +3,7 @@ const WINDOW = 20;        // ms (real time) visible in the graph
 const YMAX = 7;           // mm, scale of the graph
 const A_MAX = 5;          // mm, maximum of the volume slider
 const SLOWDOWN = 500;     // the motion is shown 500x slower than in reality
+const V_TIME = 0.8;       // ms, velocity arrow = the distance the membrane would travel in 0,8 ms (same scale as the drawing)
 const GAIN_MAX = 0.25;    // loudness of the sound at A_MAX (0..1), keep it low for headphones
 
 // getting the elements from HTML and puting them in const variables =====================================================
@@ -20,7 +21,9 @@ const photoImg = document.getElementById('photoImg');
 const clearBtn = document.getElementById('clear');
 const speedSelection = document.getElementById('speed');
 
-const checkboxHelp = document.getElementById('help'); // Checkbox that lets the user decide to show or hide the help lines
+const checkboxA = document.getElementById('showA');   // Checkbox: show the amplitude A at the speaker
+const checkboxT = document.getElementById('showT');   // Checkbox: show the period T in the graph
+const checkboxV = document.getElementById('showV');   // Checkbox: show the velocity arrow on the dust cap
 
 let T = +sliderT.value; // period in ms, chosen by the slider
 let A = +sliderA.value; // amplitude in mm, chosen by the slider
@@ -36,6 +39,12 @@ let osc = null;           // oscillator: generates the sine wave
 let gain = null;          // gain node: sets the loudness
 let soundOn = false;
 
+// drag and drop: the membrane is still until the student pushes it and releases it
+//   'rest' = in the equilibrium position, 'drag' = follows the pointer, 'free' = vibrates
+let mode = 'rest';
+let dragY = 0;            // mm, position of the membrane while dragging
+let layout = null;        // position of the dust cap in the last frame, needed to hit it with the pointer
+
 // ============================================================================================================================
 
 // Functions ============================================================================================================================
@@ -46,12 +55,17 @@ function fmt(x, d) {
   return tekst.replace('.', ',');  // "3.14"  -> "3,14"
 }
 
+// SI units for everything the student reads: mm -> m and ms -> s (inside the simulation we keep mm and ms)
+function fmtSI(x, d) {
+  return fmt(x / 1000, d);
+}
+
 // updating the shown values on the HTML page
 function updateLabels(){
-  document.getElementById('oT').textContent = fmt(T,1) + ' ms';
-  document.getElementById('oA').textContent = fmt(A,1) + ' mm';
-  document.getElementById('fA').textContent = fmt(A,1);
-  document.getElementById('fT').textContent = fmt(T,1);
+  document.getElementById('oT').textContent = fmtSI(T,4) + ' s';
+  document.getElementById('oA').textContent = fmtSI(A,4) + ' m';
+  document.getElementById('fA').textContent = fmtSI(A,4);
+  document.getElementById('fT').textContent = fmtSI(T,4);
   document.getElementById('fF').textContent = fmt(freq(),0);
 }
 
@@ -78,7 +92,7 @@ function startSound(){
 // sets the pitch and loudness of the sound to the current T and A
 function updateSound(){
   if (!audioCtx) return;
-  const loudness = (soundOn && running) ? GAIN_MAX * A / A_MAX : 0;
+  const loudness = (soundOn && running && mode === 'free') ? GAIN_MAX * A / A_MAX : 0;
   // setTargetAtTime changes the value smoothly, otherwise you hear a click
   gain.gain.setTargetAtTime(loudness, audioCtx.currentTime, 0.03);
   osc.frequency.setTargetAtTime(freq(), audioCtx.currentTime, 0.02);
@@ -105,7 +119,15 @@ speedSelection.addEventListener('change', e => {
   speed = +e.target.value;
 });
 
-checkboxHelp.addEventListener('change', e => {
+checkboxA.addEventListener('change', e => {
+  if (!running) draw();
+});
+
+checkboxT.addEventListener('change', e => {
+  if (!running) draw();
+});
+
+checkboxV.addEventListener('change', e => {
   if (!running) draw();
 });
 
@@ -140,9 +162,11 @@ photoImg.addEventListener('error', photoMissing);
 if (photoImg.complete && photoImg.naturalWidth === 0) photoMissing();
 
 clearBtn.addEventListener('click', e => {
+  mode = 'rest';           // the membrane is still again: push it to start a new vibration
   hist = [];
   t = 0;
   phase = 0;
+  updateSound();
   draw();
 });
 
@@ -162,13 +186,21 @@ window.addEventListener('resize', resize);
 
 // current displacement in mm: y = A·sin(phase)
 function curY(){
+  if (mode === 'rest') return 0;          // still in the equilibrium position
+  if (mode === 'drag') return dragY;      // follows the pointer
   return A * Math.sin(phase);
+}
+
+// velocity of the membrane in mm/ms (= m/s): derivative of y = A·sin(phase)
+function curV(){
+  if (mode !== 'free') return 0;
+  return A * 2 * Math.PI / T * Math.cos(phase);
 }
 
 function draw(){
   const W = cv.clientWidth;
   const H = cv.clientHeight;
-  const c = { frame:css('--frame'), cone:css('--cone'), trace:css('--trace'), eq:css('--eq'),
+  const c = { vel:css('--vel'), frame:css('--frame'), cone:css('--cone'), trace:css('--trace'), eq:css('--eq'),
               help:css('--help'), grid:css('--grid'), muted:css('--muted'), line:css('--line'), bg:css('--bg') };
   ctx.clearRect(0,0,W,H);
 
@@ -177,7 +209,7 @@ function draw(){
   const midY = (top + bottom) / 2;                     // y = 0: top of the dust cap at rest
   const scale = (bottom - midY - 10) / YMAX;           // px per mm (the same in the speaker and in the graph)
   const toPx = y => midY - y * scale;
-  const gx0 = devW + 44, gx1 = W - 14;                 // graph area
+  const gx0 = devW + 58, gx1 = W - 14;                 // graph area
 
   // speaker area
   const cx = devW * 0.5;
@@ -210,28 +242,31 @@ function draw(){
   ctx.fillText('evenwichtsstand', gx1 - 4, midY - 6); ctx.textAlign = 'left';
 
   // help line at the speaker: amplitude A
-  if (checkboxHelp.checked) drawHelpSpeaker(c, cx, rRim, toPx, midY);
+  if (checkboxA.checked && mode === 'free') drawHelpSpeaker(c, cx, rRim, toPx, midY);   // A only exists once it vibrates
 
   // membrane (cone + dust cap), shifted over the current displacement
   drawMembrane(c, cx, rRim, rimY, midY, curY() * scale);
+  layout = { cx, midY, scale, capY: toPx(curY()) };   // for the pointer (drag and drop)
+  if (mode === 'rest') drawDragHint(c, cx, midY);
+  if (checkboxV.checked) drawVelocity(c, cx, toPx(curY()), scale);
 
   // graph: grid and axes
   ctx.strokeStyle = c.grid; ctx.lineWidth = 1;
   const tStart = Math.max(0, t - WINDOW);
   const tx = tt => gx0 + (tt - tStart) / WINDOW * (gx1 - gx0);
-  const step = (gx1 - gx0) < 300 ? 4 : 2;              // ms between grid lines (fewer on a small screen)
+  const step = (gx1 - gx0) < 500 ? 4 : 2;              // ms between grid lines (fewer on a small screen)
   const firstMs = Math.ceil(tStart / step) * step;
   for (let s=firstMs; s<=tStart+WINDOW; s+=step){ const x=tx(s); ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,bottom); ctx.stroke(); }
   for (let v=-6; v<=6; v+=1){ if(!v) continue; const yy=toPx(v); ctx.beginPath(); ctx.moveTo(gx0,yy); ctx.lineTo(gx1,yy); ctx.stroke(); }
   ctx.strokeStyle = c.muted; ctx.lineWidth = 1.2;
   ctx.beginPath(); ctx.moveTo(gx0, top); ctx.lineTo(gx0, bottom); ctx.stroke();
   ctx.fillStyle = c.muted; ctx.font = '12px ' + css('--mono'); ctx.textAlign='right';
-  for (let v=-6; v<=6; v+=2){ ctx.fillText(String(v), gx0-6, toPx(v)+4); }
+  for (let v=-6; v<=6; v+=2){ ctx.fillText(fmtSI(v,3), gx0-6, toPx(v)+4); }   // axis in m
   ctx.textAlign='center';
-  for (let s=firstMs; s<=tStart+WINDOW; s+=step){ ctx.fillText(String(s), tx(s), bottom+16); }
+  for (let s=firstMs; s<=tStart+WINDOW; s+=step){ if (s % (2*step) === 0 && tx(s) < gx1 - 20) ctx.fillText(fmtSI(s,3), tx(s), bottom+16); }   // axis in s: a label on every second grid line, so the numbers do not touch
   ctx.textAlign='left';
-  ctx.fillText('y (mm)', gx0+6, top-8);
-  ctx.textAlign='right'; ctx.fillText('t (ms)', gx1, bottom+30); ctx.textAlign='left';
+  ctx.fillText('y (m)', gx0+6, top-8);
+  ctx.textAlign='right'; ctx.fillText('t (s)', gx1, bottom+30); ctx.textAlign='left';
 
   // trace
   ctx.save(); ctx.beginPath(); ctx.rect(gx0, top-2, gx1-gx0, bottom-top+4); ctx.clip();
@@ -249,7 +284,7 @@ function draw(){
   ctx.fillStyle = c.cone; ctx.beginPath(); ctx.arc(tx(t), yPen, 5, 0, Math.PI*2); ctx.fill();
 
   // help line T in the graph
-  if (checkboxHelp.checked) drawHelpGraph(c, tx, toPx, gx0, gx1);
+  if (checkboxT.checked && mode === 'free') drawHelpGraph(c, tx, toPx, gx0, gx1);
 }
 
 // draws the moving part: cone, dust cap and the rubber edge that holds it (dy in px, up = positive)
@@ -284,6 +319,23 @@ function drawMembrane(c, cx, rRim, rimY, midY, dy){
   ctx.beginPath(); ctx.arc(cx, neckY - rCap, 3.5, 0, Math.PI*2); ctx.fill();
 }
 
+// hint above the membrane while it is still
+function drawDragHint(c, cx, midY){
+  ctx.fillStyle = c.muted; ctx.font = '700 13px ' + css('--body'); ctx.textAlign = 'center';
+  ctx.fillText('↕ Duw mij en laat los', cx, midY - 66);
+  ctx.textAlign = 'left';
+}
+
+// velocity: vertical arrow from the top of the dust cap; length = distance the membrane would travel in V_TIME ms
+function drawVelocity(c, cx, capY, scale){
+  const length = Math.max(-110, Math.min(110, -curV() * V_TIME * scale));   // canvas y points down, so minus
+  if (Math.abs(length) < 8) return;                                         // (almost) standing still: no arrow
+  ctx.strokeStyle = c.vel; ctx.fillStyle = c.vel; ctx.lineWidth = 3;
+  arrow(cx, capY, cx, capY + length, Math.max(7, Math.min(12, Math.abs(length) * 0.5)));
+  ctx.font = '700 14px ' + css('--body');
+  ctx.fillText('v', cx - 16, capY + length / 2 + 5);
+}
+
 // help line at the speaker: arrow A from the equilibrium position to the highest position
 function drawHelpSpeaker(c, cx, rRim, toPx, midY){
   const x = cx + rRim + 32;
@@ -309,18 +361,18 @@ function drawHelpGraph(c, tx, toPx, gx0, gx1){
       ctx.beginPath(); ctx.moveTo(x1,toPx(p1.y)); ctx.lineTo(x1,yy-4); ctx.moveTo(x2,toPx(p2.y)); ctx.lineTo(x2,yy-4); ctx.stroke();
       ctx.setLineDash([]); ctx.lineWidth=2;
       arrow(x1, yy, x2, yy); arrow(x2, yy, x1, yy);
-      ctx.textAlign='center'; ctx.fillText('T = ' + fmt(p2.t-p1.t,2) + ' ms', (x1+x2)/2, yy-7); ctx.textAlign='left';
+      ctx.textAlign='center'; ctx.fillText('T = ' + fmtSI(p2.t-p1.t,4) + ' s', (x1+x2)/2, yy-7); ctx.textAlign='left';
     }
   }
 }
 
-function arrow(x1,y1,x2,y2){
+function arrow(x1,y1,x2,y2,h = 7){
   ctx.beginPath();
   ctx.moveTo(x1,y1);
   ctx.lineTo(x2,y2);
   ctx.stroke();
 
-  const a = Math.atan2(y2-y1, x2-x1), h = 7;
+  const a = Math.atan2(y2-y1, x2-x1);
   ctx.beginPath(); ctx.moveTo(x2,y2);
   ctx.lineTo(x2 - h*Math.cos(a-0.45), y2 - h*Math.sin(a-0.45));
   ctx.lineTo(x2 - h*Math.cos(a+0.45), y2 - h*Math.sin(a+0.45)); ctx.closePath(); ctx.fill();
@@ -332,16 +384,68 @@ function tick(now){
   const dt = Math.min(0.05, (now - last) / 1000) * speed / SLOWDOWN;
   last = now;
 
-  if (running){
+  if (running && mode === 'free'){
     t += dt * 1000; phase += 2*Math.PI*freq()*dt;
     hist.push({t, y: curY()});
     while (hist.length && hist[0].t < t - WINDOW - 1) hist.shift();
-    document.getElementById('rt').textContent = fmt(t,2);
-    document.getElementById('rY').textContent = fmt(curY(),1);
   }
+  document.getElementById('rt').textContent = fmtSI(t,4);
+  document.getElementById('rY').textContent = fmtSI(curY(),4);   // also while dragging
+  document.getElementById('rv').textContent = fmt(curV(),1);
   draw();
   requestAnimationFrame(tick);
 }
+
+
+// Drag and drop: push the membrane out of the equilibrium position and release it ==================================================
+
+// vertical pointer position -> displacement in mm, limited to -A_MAX ... +A_MAX
+function pointerToMm(e){
+  const r = cv.getBoundingClientRect();
+  const y = (layout.midY - (e.clientY - r.top)) / layout.scale;
+  return Math.max(-A_MAX, Math.min(A_MAX, y));
+}
+
+// true when the pointer is on (or close to) the dust cap
+function onCap(e){
+  if (!layout) return false;
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  return Math.abs(x - layout.cx) < 40 && Math.abs(y - layout.capY - 10) < 30;
+}
+
+cv.addEventListener('pointerdown', e => {
+  if (!onCap(e)) return;
+  mode = 'drag';
+  dragY = pointerToMm(e);
+  t = 0; phase = 0; hist = [];                  // new release = new graph
+  cv.setPointerCapture(e.pointerId);            // keep receiving moves, also outside the canvas
+  cv.style.cursor = 'grabbing';
+  updateSound();
+});
+
+cv.addEventListener('pointermove', e => {
+  if (mode === 'drag') { dragY = pointerToMm(e); return; }
+  cv.style.cursor = onCap(e) ? 'grab' : '';
+});
+
+// release: the vibration starts where the membrane was let go, with A = how far it was pushed
+function release(){
+  if (mode !== 'drag') return;
+  cv.style.cursor = '';
+  if (Math.abs(dragY) < 0.3) { mode = 'rest'; return; }   // hardly moved: just stay still
+  A = Math.max(0.5, Math.round(Math.abs(dragY) * 2) / 2);  // steps of 0,5 mm, like the slider
+  sliderA.value = A;                                       // the A slider follows what the student did
+  phase = dragY > 0 ? Math.PI/2 : 3*Math.PI/2;             // A·sin(phase) = +A or -A: starts at the release point
+  hist = [{ t: 0, y: curY() }];
+  mode = 'free'; running = true; last = performance.now();
+  playBtn.textContent = 'Pauze';
+  updateLabels();
+  updateSound();
+}
+cv.addEventListener('pointerup', release);
+cv.addEventListener('pointercancel', release);
+
+// ============================================================================================================================================
 
 
 // Functions that are called when the page is loaded

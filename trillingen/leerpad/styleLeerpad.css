@@ -64,7 +64,7 @@ body {
   margin: 0 auto;
   padding: 20px 16px 40px;
   display: grid;
-  gap: 16px;
+  gap: 50px;
 }
  
  
@@ -437,7 +437,7 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   font-weight: 700;
   background: #e8f6f0;   /* heel licht groen */
 }
-
+ 
 /* Verwant deel van de formule: zelfde kleur, maar met een stippellijn,
    bv. data-related="t" bij data-focus="y" (y hangt af van t) */
 .formula-bar[data-related~="y"] [data-part="y"],
@@ -538,7 +538,7 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
 [hidden] {
   display: none !important;
 }
-
+ 
 /* Uitlegblokje onder een simulatie: lichtgroen vak met titel "Uitleg" */
 .explain {
   background: #e8f6f0;
@@ -548,7 +548,7 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   display: grid;
   gap: 25px;
 }
-
+ 
 .explain h3 {
   margin: 0 0 -6px;   /* title stays close to the first paragraph */
   font-size: 1rem;
@@ -565,10 +565,75 @@ button.active {
   border-color: var(--help);
   color: #fff;
 }
-
+ 
 /* Kijkopdracht bij een simulatie: groene rand links, zoals de groene pijl */
 .look {
   font-weight: 700;
   border-left: 4px solid var(--help);
   padding-left: 10px;
+}
+ 
+/* ---------- 16. Misconcepties ---------- */
+/* Eigen blok met een rode rand (zoals .extra-note, maar rood).
+   Daarin één of meer .misc-item: telkens een foute bewering + klik om te controleren */
+ 
+.misconception {
+  border-left: 5px solid var(--bad);
+  background: #fdf1f0;   /* heel licht rood */
+}
+ 
+/* Label "Misconcepties" naast de titel */
+.badge-misc {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--bad);
+  color: #fff;
+  font-family: var(--body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+ 
+/* Elke misconceptie: een wit kaartje, zodat ze duidelijk van elkaar gescheiden zijn */
+.misc-item {
+  background: var(--panel);
+  border: 1px solid #f1c9c5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0 0;
+}
+ 
+/* De foute bewering zelf, tussen aanhalingstekens */
+.misc-item .claim {
+  font-weight: 700;
+  font-style: italic;
+  margin: 0 0 8px;
+}
+ 
+/* Klik om te controleren (details/summary: werkt zonder JavaScript) */
+.misc-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--bad);
+}
+.misc-item details[open] summary {
+  margin-bottom: 8px;
+}
+.misc-item details p {
+  margin: 0 0 8px;
+}
+ 
+
+/* ---------- 17. Volgende-knop vergrendeld tot alle oefeningen juist zijn ---------- */
+.nav .btn.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.nav-hint {
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: -40px 0 0;     /* dicht onder de knop, ondanks de grote ruimte tussen de blokken */
 }

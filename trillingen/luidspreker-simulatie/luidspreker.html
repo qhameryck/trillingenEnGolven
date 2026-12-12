@@ -15,53 +15,64 @@
   <a class="back" href="../trillingen.html">← Terug naar Trillingen</a>
   <header>
     <h1>Het membraan van een luidspreker</h1>
-    <p class="sub">De luidspreker ligt op zijn rug: het membraan trilt op en neer rond de evenwichtsstand. Zet het geluid aan en verander de periode en het volume. Wat je hoort is de echte trilling; wat je ziet is 500× vertraagd.</p>
+    <p class="sub">De luidspreker ligt op zijn rug: het membraan trilt op en neer rond de evenwichtsstand. Duw het membraan omhoog of omlaag en laat los. Zet daarna het geluid aan en verander de periode en het volume. Wat je hoort is de echte trilling; wat je ziet is 500× vertraagd.</p>
   </header>
 
-  <div class="formula" aria-live="polite">y(t) = A · sin(2π · t / T) &nbsp;&nbsp;  </div>
+  <div class="formula"><span class="formula-name">Algemeen functievoorschrift</span>y(t) = A · sin(2π · t / T)</div>
 
-  <div class="formula" aria-live="polite">y(t) = <b id="fA">3,0</b> mm · sin(2π · t / <b id="fT">4,5</b> ms) &nbsp;&nbsp; f = 1/T = <b id="fF">222</b> Hz</div>
+  <div class="formula" aria-live="polite"><span class="formula-name">Functievoorschrift van deze trilling</span>y(t) = <b id="fA">0,0030</b> m · sin(2π · t / <b id="fT">0,0045</b> s) &nbsp;&nbsp; f = 1/T = <b id="fF">222</b> Hz</div>
 
   <div class="stage"><canvas id="cv" aria-label="Animatie van een luidsprekermembraan met de bijhorende uitwijking-tijdgrafiek"></canvas></div>
 
   <figure id="photo" class="photo" hidden>
     <img id="photoImg" src="img/luidspreker.jpg" alt="Foto van een echte luidspreker met het membraan en de stofkap in het midden">
-    <figcaption id="photoCaption">Een echte luidspreker. Het grijze deel in de vorm van een trechter is het membraan (de conus). Het ronde dopje in het midden is de stofkap: dat punt volg je in de simulatie. Rond het membraan zit een rubberen rand die het vasthoudt en terugtrekt naar de evenwichtsstand. Hij werkt dus als de veer. Onderaan zit de magneet: die duwt het membraan op en neer. Foto: (bron)</figcaption>
+    <figcaption id="photoCaption">Een echte luidspreker. Het grijze deel in de vorm van een trechter is het membraan (de conus). Het ronde dopje in het midden is de stofkap: dat punt volg je in de simulatie. Rond het membraan zit een rubberen rand die het vasthoudt en terugtrekt naar de evenwichtsstand. Hij werkt dus als de veer. Onderaan zit de magneet: die duwt het membraan op en neer. Foto: middentoner van <a href="https://en.audio-system.de/products/single-speaker/midrange/" target="_blank" rel="noopener">Audio System</a> (type 200 EVO).</figcaption>
   </figure>
 
   <div class="controls">
+    <!-- row 1: the two parameters + what you read off -->
     <div class="ctl">
-      <label for="sT">Periode T <output id="oT">4,5 ms</output></label>
+      <label for="sA">Amplitude A <output id="oA">0,0030 m</output></label>
+      <input id="sA" type="range" min="0.5" max="5" step="0.5" value="3">
+      <small>De maximale uitwijking y: hoe ver het membraan maximaal boven of onder de evenwichtsstand komt (verticaal). Grotere amplitude = luider.</small>
+    </div>
+    <div class="ctl">
+      <label for="sT">Periode T <output id="oT">0,0045 s</output></label>
       <input id="sT" type="range" min="1" max="10" step="0.5" value="4.5">
       <small>Hoe lang één volledige trilling (op en neer) duurt. Kortere periode = hogere toon.</small>
     </div>
     <div class="ctl">
-      <label for="sA">Amplitude A <output id="oA">3,0 mm</output></label>
-      <input id="sA" type="range" min="0.5" max="5" step="0.5" value="3">
-      <small>Hoe ver het membraan maximaal uitwijkt (de amplitude).</small>
+      <span class="ctl-title">Meetwaarden</span>
+      <div class="readout"><span>t = <b id="rt">0,0000</b> s</span><span>y = <b id="rY">0,0000</b> m</span><span>v = <b id="rv">0,0</b> m/s</span></div>
     </div>
-    <div class="ctl">
+
+    <!-- row 2: play, what is shown, sound and photo -->
+    <div class="ctl row2">
+      <span class="ctl-title">Afspelen</span>
       <div class="buttons">
         <button id="play" class="primary" type="button">Pauze</button>
-        <button id="clear" type="button">Wis grafiek</button>
-        <select id="speed" aria-label="Snelheid">
-          <option value="1">Snelheid 1×</option>
-          <option value="2">Snelheid 2×</option>
-          <option value="0.5">Snelheid ½×</option>
-        </select>
+        <button id="clear" type="button">Opnieuw</button>
       </div>
-      <label class="check" for="help"><input id="help" type="checkbox" checked> Toon A en T</label>
-      <div class="readout"><span>t = <b id="rt">0,00</b> ms</span><span>y = <b id="rY">0,0</b> mm</span></div>
+      <select id="speed" aria-label="Snelheid">
+        <option value="1">Snelheid 1×</option>
+        <option value="2">Snelheid 2×</option>
+        <option value="0.5">Snelheid ½×</option>
+      </select>
     </div>
-  </div>
-
-
-  <div class="interactive-tools">
-    <h2>Interactieve tools</h2>
+    <div class="ctl row2">
+      <span class="ctl-title">Tonen</span>
+      <label class="check" for="showA"><input id="showA" type="checkbox" checked> A op de tekening</label>
+      <label class="check" for="showT"><input id="showT" type="checkbox" checked> T op de grafiek</label>
+      <label class="check" for="showV"><input id="showV" type="checkbox" checked> <span class="swatch vel"></span> Snelheid v</label>
+    </div>
+    <div class="ctl row2">
+      <span class="ctl-title">Geluid en foto</span>
       <div class="buttons">
         <button id="sound" type="button">Geluid aan</button>
         <button id="photoBtn" type="button">Toon echte luidspreker</button>
       </div>
+      <small>Wat je hoort is de echte trilling; wat je ziet is 500× vertraagd.</small>
+    </div>
   </div>
 </div>
 </body>

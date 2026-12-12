@@ -37,6 +37,8 @@ body {
   --eq: #7a8a96;        /* evenwichtslijn */
   --help: #1a9c6b;      /* hulplijnen A en T */
   --grid: #e6ebef;      /* rooster van de grafiek */
+  --force: #1a9c6b;     /* krachtpijl (zelfde groen als in het leerpad) */
+  --vel: #7b4bd1;       /* snelheidspijl (paars) */
  
   /* lettertypes (met reserve als Google Fonts niet laadt) */
   --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -97,6 +99,16 @@ h1 {
   white-space: nowrap;   /* formule niet afbreken */
 }
  
+/* Naam van het voorschrift, klein boven de formule */
+.formula-name {
+  display: block;
+  font-family: var(--body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
 /* De getallen in de formule (A, T, f) */
 .formula b {
   color: var(--trace);
@@ -117,15 +129,16 @@ canvas {
   display: block;
   width: 100%;
   height: 380px;
+  touch-action: none;   /* slepen met de vinger scrolt de pagina niet */
 }
  
  
 /* ---------- 7. Bedieningspaneel ---------- */
  
-/* Kolommen die zich automatisch aanpassen aan de breedte (min. 220px) */
+/* Twee rijen van drie kolommen: rij 1 = parameters + meetwaarden, rij 2 = afspelen, tonen, wrijving */
 .controls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px 24px;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -138,6 +151,7 @@ canvas {
   display: grid;
   gap: 4px;
   min-width: 0;
+  align-content: start;   /* alles bovenaan, ook als een ander blok hoger is */
 }
  
 /* Label links, waarde rechts */
@@ -216,9 +230,9 @@ button:focus-visible, select:focus-visible, input:focus-visible {
  
 /* t = ... s   y = ... cm */
 .readout {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
+  display: grid;          /* t, y en v altijd onder elkaar */
+  justify-content: start;
+  gap: 2px;
   font-family: var(--mono);
   font-size: 0.95rem;
   color: var(--muted);
@@ -227,6 +241,9 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .readout span b {
   color: var(--fg);
   font-weight: 500;
+  display: inline-block;
+  min-width: 7ch;         /* vaste breedte: de eenheden blijven netjes onder elkaar staan */
+  text-align: right;      /* getallen rechts uitlijnen, ook met een minteken */
 }
 
 /* Link terug naar het overzicht */
@@ -241,8 +258,57 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 }
 
  
-/* ---------- 11. Smalle schermen (gsm) ---------- */
+/* ---------- 11. Pijlen en wrijving ---------- */
+
+/* Titel boven een blok zonder schuifje ("Pijlen op de massa", "Wrijving") */
+.ctl-title {
+  font-weight: 700;
+}
+
+/* Tweede rij van het bedieningspaneel: lijntje erboven als scheiding */
+.ctl.row2 {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+/* Keuzelijst snelheid niet over de hele breedte */
+.ctl select {
+  justify-self: start;
+}
+
+/* Vinkjes voor de pijlen: normaal gewicht, met een kleurstaaltje */
+.arrow-check {
+  justify-content: flex-start !important;
+  font-weight: 400 !important;
+}
+
+/* Kleurstaaltje = zelfde kleur als de pijl op het canvas */
+.swatch {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.swatch.vel   { background: var(--vel); }
+.swatch.force { background: var(--force); }
+
+/* Wrijvingsknop als hij aan staat */
+button.active {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: #fff;
+}
+
+
+/* ---------- 12. Smalle schermen (gsm) ---------- */
  
+@media (max-width: 760px) {
+  .controls {
+    grid-template-columns: 1fr;   /* alles onder elkaar */
+  }
+}
+
 @media (max-width: 560px) {
   canvas {
     height: 320px;
