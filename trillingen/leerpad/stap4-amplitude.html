@@ -36,10 +36,10 @@
   <!-- 2. Mini interaction -->
   <section class="block">
     <h2>Probeer het zelf</h2>
-    <p class="look">Klopt je voorspelling? Schuif de amplitude eerst helemaal naar links en daarna helemaal naar rechts. Kijk naar twee dingen: hoe <b>hoog</b> de toppen komen, en of de toppen nog op de <b>grijze stippellijntjes</b> vallen.</p>
-    <div class="stage"><canvas class="mini" data-highlight="amplitude toppen" data-a="5" data-t="2" aria-label="Massa aan een veer met de amplitude aangeduid op de grafiek"></canvas></div>
+    <p class="look">Klopt je voorspelling? Schuif de schuifregelaar eerst helemaal naar links en daarna helemaal naar rechts: zo trek je het blokje minder ver of verder uit. Kijk naar twee dingen: hoe <b>hoog</b> de toppen komen, en of de toppen nog op de <b>grijze stippellijntjes</b> vallen.</p>
+    <div class="stage"><canvas class="mini" data-highlight="amplitude toppen" data-a="5" data-t="2" aria-label="Massa aan een veer met de grootste uitwijking aangeduid op de grafiek"></canvas></div>
     <div class="ctl">
-      <label for="sA">Amplitude A <output id="oA">0,050 m</output></label>
+      <label for="sA">Grootste uitwijking <output id="oA">0,050 m</output></label>
       <input id="sA" type="range" min="1" max="10" step="0.5" value="5">
     </div>
     <div class="buttons">
@@ -47,7 +47,7 @@
     </div>
     <div class="explain">
       <h3>Uitleg</h3>
-      <p>Een grotere beweging zie je in de grafiek als <b>hogere toppen en diepere dalen</b>. De afstand van de evenwichtslijn (y = 0 m) tot een top is de <b>amplitude A</b>: de groene stippellijnen +A en −A.</p>
+      <p>Een grotere beweging zie je in de grafiek als <b>hogere toppen en diepere dalen</b>. De afstand van de evenwichtslijn (y = 0 m) tot een top is de <b>grootste uitwijking</b>: de groene stippellijnen +A en −A. Die grootste uitwijking krijgt een eigen naam: de <b>amplitude A</b>.</p>
       <p>Wat <b>niet</b> verandert: de toppen vallen nog altijd op de stippellijntjes, dus op dezelfde tijdstippen. Eén keer op en neer duurt dus even lang. Veel mensen denken dat een grotere beweging langer duurt. Maar als je het blokje verder uittrekt, trekt de veer ook <b>harder</b> terug. Het blokje legt een langere weg af, maar gaat ook sneller. Dat compenseert elkaar precies.</p>
     </div>
   </section>
@@ -110,10 +110,10 @@
       <p class="feedback" aria-live="polite"></p>
     </div>
 
-    <div class="question" data-type="number" data-answer="0.04" data-tolerance="0.003"
-         data-mistake="0.08" data-mistake-feedback="Je meet van dal tot top. Dat is 2·A. Meet vanaf de evenwichtslijn (y = 0).">
+    <div class="question" data-type="number" data-answer="0.05" data-tolerance="0.003"
+         data-mistake="0.10" data-mistake-feedback="Je meet van dal tot top. Dat is 2·A. Meet vanaf de evenwichtslijn (y = 0).">
       <p class="q">2. Lees de amplitude af op de grafiek.</p>
-      <canvas class="graph" data-a="4" data-t="2"></canvas>
+      <canvas class="graph" data-a="5" data-t="2"></canvas>
       <div class="answer">
         <label>A = <input type="text" inputmode="decimal" aria-label="A"> m</label>
         <button type="button" class="check">Controleer</button>
