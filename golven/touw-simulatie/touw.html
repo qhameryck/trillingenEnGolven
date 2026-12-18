@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golven · Touw aan een massa-veer</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../../trillingen/leerpad/styleLeerpad.css">
+  <link rel="stylesheet" href="styleTouw.css">
+  <script src="scriptTouw.js" defer></script>
+</head>
+<body>
+<div class="wrap demo">
+
+  <a class="back" href="../golven.html">← Terug naar Golven</a>
+
+  <header>
+    <h1>Van trilling naar golf</h1>
+  </header>
+
+
+  <!-- 1. Simulation -->
+  <section class="block">
+    <div class="stage"><canvas class="rope" aria-label="Massa aan een veer met een touw eraan: de trilling loopt door het touw"></canvas></div>
+    <div class="buttons">
+      <button id="ropePlay" class="primary" type="button">Pauze</button>
+      <button id="ropeReset" type="button">Opnieuw</button>
+      <button id="ropeFast" type="button">Sneller trillen</button>
+      <button id="ropeFollow" type="button">Verberg het rode puntje</button>
+      <label class="speed">Afspelen
+        <select id="ropeSpeed">
+          <option value="1">normaal</option>
+          <option value="0.5">vertraagd ×0,5</option>
+          <option value="0.25">vertraagd ×0,25</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <!-- 2. Explanation: open after the class discussed what they saw -->
+  <details class="block reveal">
+    <summary>Uitleg (open na de bespreking)</summary>
+    <p>Het blokje is de <b>bron</b>. Het trekt het eerste stukje touw mee, dat trekt het volgende mee, en zo verder. Elk puntje doet <b>dezelfde beweging</b> als het blokje, alleen <b>later</b>.</p>
+    <p>Het rode puntje gaat alleen <b>op en neer</b>. Het touw schuift niet naar rechts: wat naar rechts loopt, is de <b>trilling</b> en de <b>energie</b>.</p>
+    <p class="definition-line">Een <b>golf</b> is een trilling die zich voortplant in een <b>medium</b> (hier het touw).</p>
+    <ul class="examples">
+      <li>Elk puntje van het medium trilt met <b>dezelfde T en f</b> als de bron.</li>
+      <li>Sneller trillen: de toppen liggen <b>dichter bij elkaar</b>, de golf loopt <b>niet sneller</b>.</li>
+    </ul>
+  </details>
+
+  <details class="block reveal misc">
+    <summary>Denkfouten om met de klas te bespreken</summary>
+    <ul>
+      <li><b>"Het touw schuift mee naar rechts."</b> Nee: volg het rode puntje. Denk aan de wave in een stadion: de golf gaat rond, iedereen blijft op zijn stoel.</li>
+      <li><b>"Een puntje ver weg trilt trager."</b> Nee: het begint later, maar met dezelfde periode als het blokje.</li>
+      <li><b>"Sneller trillen = de golf loopt sneller."</b> Nee: kijk hoe snel het begin van de golf naar rechts loopt. Dat hangt af van het touw, niet van de bron.</li>
+    </ul>
+  </details>
+
+</div>
+</body>
+</html>

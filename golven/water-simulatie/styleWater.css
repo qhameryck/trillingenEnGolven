@@ -1,0 +1,98 @@
+/* =========================================================
+   Golven – bak water: trilling of golf? (demo voor het bord)
+   De basisopmaak komt uit ../../trillingen/leerpad/styleLeerpad.css.
+   Hier staat enkel wat de demo extra nodig heeft: groot, leesbaar vooraan in de klas.
+   ========================================================= */
+
+
+/* ---------- 1. Pagina breder en groter voor de projector ---------- */
+
+.wrap.demo {
+  max-width: 1200px;
+  gap: 14px;            /* minder witruimte dan in het leerpad: alles moet op één scherm passen */
+}
+
+.demo .block {
+  gap: 12px;
+}
+
+.demo .predict {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+
+/* ---------- 2. Simulatie ---------- */
+
+canvas.water {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 100vh - 290px, 600px);   /* simulatie + knoppen passen samen op het scherm */
+  touch-action: none;   /* slepen met de vinger scrolt de pagina niet */
+}
+
+canvas.water.draggable {
+  cursor: grab;
+}
+
+canvas.water.draggable:active {
+  cursor: grabbing;
+}
+
+.demo .buttons button,
+.demo .speed select {
+  font-size: 1.05rem;
+}
+
+.speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.speed select {
+  font-family: var(--body);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+
+/* ---------- 3. Uitleg die de leerkracht pas na de bespreking opent ---------- */
+
+details.reveal summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+details.reveal[open] summary {
+  margin-bottom: 10px;
+}
+
+details.reveal.misc {
+  border-left: 4px solid var(--bad);
+}
+
+.definition-line {
+  font-size: 1.15rem;
+}
+
+
+/* ---------- 4. Extra ---------- */
+
+/* knop water: blauw, zodat het medium opvalt */
+button.water-btn {
+  background: #e6f0fb;
+  border-color: var(--trace);
+  color: var(--trace);
+}
+
+/* blauwe uitbreiding in de uitleg (zoals in het leerpad) */
+.reveal .extra {
+  border-left: 4px solid var(--trace);
+  padding-left: 10px;
+}

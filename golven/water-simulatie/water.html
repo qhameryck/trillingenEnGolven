@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golven · Trilling of golf? Een bak water</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="../../trillingen/leerpad/styleLeerpad.css">
+  <link rel="stylesheet" href="styleWater.css">
+  <script src="scriptWater.js" defer></script>
+</head>
+<body>
+<div class="wrap demo">
+
+  <a class="back" href="../golven.html">← Terug naar Golven</a>
+
+  <header>
+    <h1>Trilling of golf?</h1>
+  </header>
+
+  <!-- 1. Question for the class (first with an empty tank, then again after "Water erin") -->
+  <p class="predict">Het blokje trilt boven een lege bak. Gebeurt er iets in de bak? En wat verandert er als we de bak vullen met water?</p>
+
+  <!-- 2. Simulation -->
+  <section class="block">
+    <div class="stage">
+      <canvas class="water" aria-label="Massa aan een veer boven een bak: met water ontstaan golven"></canvas>
+    </div>
+    <div class="buttons">
+      <button id="play" class="primary" type="button">Pauze</button>
+      <button id="reset" type="button">Opnieuw</button>
+      <button id="water" class="water-btn" type="button">Water erin</button>
+      <label class="speed">Afspelen
+        <select id="speed">
+          <option value="1">normaal</option>
+          <option value="0.5">vertraagd ×0,5</option>
+          <option value="0.25">vertraagd ×0,25</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <!-- 3. Explanation: open after the class discussed what they saw -->
+  <details class="block reveal">
+    <summary>Uitleg (open na de bespreking)</summary>
+    <p><b>Lege bak:</b> het blokje trilt, maar het geeft zijn trilling aan niets door. Er is <b>alleen een trilling</b>.</p>
+    <p><b>Met water:</b> het blokje duwt het water op en neer. Dat water duwt het water ernaast mee, en zo verder. De trilling plant zich voort: er ontstaat een <b>golf</b>. Het water is het <b>medium</b>.</p>
+    <p><b>De kurkjes</b> gaan alleen op en neer, ze drijven niet mee. Kurk 2 begint later dan kurk 1, maar trilt met dezelfde periode en even ver als kurk 1. De golf brengt <b>energie</b> naar de kurkjes, geen water.</p>
+    <p class="definition-line">Trilling + medium = (mechanische) golf. Zonder water: geen watergolf.</p>
+    <p class="extra"><b>Let op:</b> ook in de "lege" bak zit lucht, en lucht is ook een medium: het blokje maakt daar (heel zwak) geluid, een geluidsgolf. Licht is een golf die zelfs <b>geen medium</b> nodig heeft: het komt door de lege ruimte van de zon tot bij ons.</p>
+  </details>
+
+  <details class="block reveal misc">
+    <summary>Denkfouten om met de klas te bespreken</summary>
+    <ul>
+      <li><b>"De golf neemt de kurk mee naar de rand."</b> Nee: volg de kurkjes langs hun rode stippellijn. Ze gaan alleen op en neer.</li>
+      <li><b>"Kurk 2 trilt trager omdat hij verder ligt."</b> Nee: hij begint later, maar trilt met dezelfde periode als het blokje.</li>
+      <li><b>"Zonder water stopt het blokje met trillen."</b> Nee: het blokje blijft trillen. Alleen de golf verdwijnt, want de trilling kan nergens meer naartoe.</li>
+    </ul>
+  </details>
+
+</div>
+</body>
+</html>
