@@ -462,7 +462,13 @@ function drawGraph(canvas, marker){
   ctx.stroke();
  
   if (marker){
-    ctx.fillStyle = marker.ok ? css('--ok') : css('--bad');
+    // measuring point: dotted lines to both axes, so the student sees which t and y belong to it
+    if (marker.measure){
+      ctx.setLineDash([3,4]); ctx.strokeStyle = c.mass; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(g.tx(marker.t), bottom); ctx.lineTo(g.tx(marker.t), g.toPx(marker.y)); ctx.lineTo(x0, g.toPx(marker.y)); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.fillStyle = marker.measure ? c.mass : marker.ok ? css('--ok') : css('--bad');
     ctx.beginPath(); ctx.arc(g.tx(marker.t), g.toPx(marker.y), 6, 0, Math.PI*2); ctx.fill();
   }
   return { x0, x1, A, T };
@@ -486,8 +492,8 @@ const clickTargets = {
   },
   zero: {
     test: (y, A) => Math.abs(y) <= 0.1 * A,
-    right: y => 'Juist! Hier snijdt de grafiek de evenwichtslijn: de uitwijking is 0 en het voorwerp gaat door de evenwichtsstand.',
-    wrong: y => 'Hier is de uitwijking ' + fmtM(y) + ' m. Zoek een punt waar de grafiek de evenwichtslijn (y = 0) snijdt.'
+    right: y => 'Juist! Hier snijdt de grafiek de evenwichtslijn: het voorwerp gaat door de evenwichtsstand.',
+    wrong: y => 'Hier is y = ' + fmtM(y) + ' m. Zoek een punt waar de grafiek de evenwichtslijn (y = 0) snijdt.'
   },
   negative: {
     test: (y, A) => y < -0.1 * A,
@@ -496,8 +502,8 @@ const clickTargets = {
   },
   forceMax: {
     test: (y, A) => Math.abs(y) >= 0.9 * A,
-    right: y => 'Juist! Hier is het voorwerp het verst van de evenwichtsstand (y = ' + fmtM(y) + ' m). Daar is de veer het meest uitgerekt of ingedrukt, dus is de terugroepende kracht het grootst.',
-    wrong: y => 'Hier is de uitwijking maar ' + fmtM(y) + ' m. De kracht is het grootst waar het voorwerp het verst van de evenwichtsstand is.'
+    right: y => 'Juist! Hier is het voorwerp het verst van de evenwichtsstand (y = ' + fmtM(y) + ' m). Daar is de terugroepende kracht het grootst.',
+    wrong: y => 'Hier is y = ' + fmtM(y) + ' m. De kracht is het grootst waar het voorwerp het verst van de evenwichtsstand is.'
   },
   min: {
     test: (y, A) => y <= -0.9 * A,
@@ -522,6 +528,7 @@ function giveFeedback(q, ok, text){
   if (ok) q.dataset.solved = 'true';
   if (ok) saveAnswer(q, text);                            // remember the correct answer in this browser
   if (ok && q.hasAttribute('data-gate')) openGate();     // gate question answered correctly: show the rest of the step
+  if (ok && q.dataset.fills) showMeasurement();           // A or T found: fill it in in the formula under the measuring graph
   checkAllSolved();
 }
  
@@ -543,9 +550,10 @@ function setupNumber(q){
   const answer = +q.dataset.answer, tol = +q.dataset.tolerance;
  
   function check(){
-    const value = parseFloat(input.value.replace(',', '.'));
+    const value = parseFloat(input.value.trim().replace('−', '-').replace(',', '.'));
     if (isNaN(value)) { giveFeedback(q, false, 'Vul een getal in.'); return; }
     if (Math.abs(value - answer) <= tol) { giveFeedback(q, true, q.dataset.rightFeedback || 'Juist!'); return; }
+    if (value < 0 && q.dataset.negativeFeedback) { giveFeedback(q, false, q.dataset.negativeFeedback); return; }   // e.g. an amplitude is never negative
     if (q.dataset.mistake && Math.abs(value - +q.dataset.mistake) <= tol) { giveFeedback(q, false, q.dataset.mistakeFeedback); return; }
     giveFeedback(q, false, q.dataset.wrongFeedback || 'Niet juist. Kijk nog eens goed naar de grafiek en probeer opnieuw.');
   }
@@ -579,23 +587,71 @@ function setupText(q){
 function setupClick(q){
   const target = clickTargets[q.dataset.target];
   const canvas = q.querySelector('canvas.graph');
+  const measuring = 'measure' in canvas.dataset;
+  if (measuring) setupMeasure(canvas);
+
   canvas.addEventListener('click', e => {
+    if (measuring && q.dataset.solved === 'true') return;  // already solved: the graph is only used to measure
     const layout = drawGraph(canvas);
     const r = canvas.getBoundingClientRect();
-    const tClick = (e.clientX - r.left - layout.x0) / (layout.x1 - layout.x0) * WINDOW;
-    if (tClick < 0 || tClick > WINDOW) return;
+    const tClick = measuring ? canvas.marker?.t : (e.clientX - r.left - layout.x0) / (layout.x1 - layout.x0) * WINDOW;
+    if (!(tClick >= 0 && tClick <= WINDOW)) return;
     const y = layout.A * Math.sin(2*Math.PI*tClick/layout.T);
     const ok = target.test(y, layout.A);
  
-    canvas.marker = { t: tClick, y, ok };
+    canvas.marker = { t: tClick, y, ok, measure: measuring };
     drawGraph(canvas, canvas.marker);
     giveFeedback(q, ok, ok ? target.right(y) : target.wrong(y));
   });
 }
  
+// measuring graph (data-measure on the canvas): click or drag to read y at a moment t, shown in the formula under the graph
+const SNAP = 7;                                          // px, close to a top, a dal or the equilibrium line: jump exactly to it
+
+function setupMeasure(canvas){
+  let dragging = false;
+
+  function measure(e){
+    const layout = drawGraph(canvas);
+    const r = canvas.getBoundingClientRect(), pxPerS = (layout.x1 - layout.x0) / WINDOW;
+    let t = Math.max(0, Math.min(WINDOW, (e.clientX - r.left - layout.x0) / pxPerS));
+    const quarter = layout.T / 4, special = Math.round(t / quarter) * quarter;
+    if (special <= WINDOW && Math.abs(special - t) * pxPerS <= SNAP) t = special;
+    t = Math.round(t * 100) / 100;                       // y is calculated with the rounded t, so the formula on the page is exact
+    canvas.marker = { t, y: layout.A * Math.sin(2*Math.PI*t/layout.T), measure: true };
+    drawGraph(canvas, canvas.marker);
+    showMeasurement();
+  }
+
+  canvas.addEventListener('pointerdown', e => { dragging = true; canvas.setPointerCapture(e.pointerId); measure(e); });
+  canvas.addEventListener('pointermove', e => { if (dragging) measure(e); });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('pointercancel', () => { dragging = false; });
+  showMeasurement();
+}
+
+// writes the formula under the measuring graph; A and T stay letters until the student has found them (questions with data-fills)
+function showMeasurement(){
+  const canvas = document.querySelector('canvas[data-measure]');
+  if (!canvas) return;
+  const found = name => document.querySelector('.question[data-fills="' + name + '"]')?.dataset.solved === 'true';
+  const A = found('A') ? fmtM(+canvas.dataset.a) + ' m' : 'A';
+  const T = found('T') ? fmt(+canvas.dataset.t, 2) + ' s' : 'T';
+  const formula = t => A + ' · sin(2π · ' + t + ' / ' + T + ')';
+
+  const m = canvas.marker;
+  let html = '<p>y(t) = ' + formula('t') + '</p>';
+  if (m) {
+    const t = fmt(m.t, 2) + ' s', y = fmtM(Math.abs(m.y) < 0.05 ? 0 : m.y).replace('-', '−') + ' m';
+    html += '<p>y(<b>' + t + '</b>) = ' + formula('<b>' + t + '</b>') + ' = <b>' + y + '</b></p>';
+  }
+  canvas.parentElement.querySelector('.measure-readout').innerHTML = html;
+}
+
 // when every question is solved: show "Stap voltooid" and remember it in this browser
+//   questions with data-extra are optional: they do not block the "Volgende" button
 function checkAllSolved(){
-  const allSolved = [...questions].every(q => q.dataset.solved === 'true');
+  const allSolved = [...questions].every(q => q.dataset.solved === 'true' || 'extra' in q.dataset);
   if (!allSolved) return;
   document.querySelector('.done').hidden = false;
   unlockNext();                                           // all exercises solved: the "Volgende" button may be used
@@ -625,12 +681,14 @@ if (overview) {
 // ============================================================================================================================================
  
  
-// Prediction first: the rest of the step stays hidden until the student has written down a prediction ===================================
+// Prediction first: the rest of the step stays hidden until the student has made a prediction ===========================================
+//   two forms: write a sentence (textarea + button) or click one of the options (.options buttons, every choice is accepted)
  
 const predictBox = document.querySelector('.predict-answer');
 if (predictBox) {
   const field = predictBox.querySelector('textarea');
-  const saveBtn = predictBox.querySelector('button');
+  const saveBtn = predictBox.querySelector('button.primary');
+  const options = predictBox.querySelectorAll('.options button');
   const msg = predictBox.querySelector('.feedback');
   const key = 'leerpad-voorspelling-' + step;
   // everything after the section with the prediction (simulation, theory, exercises, navigation)
@@ -640,8 +698,8 @@ if (predictBox) {
  
   // lock the prediction and show the rest of the step
   function unlock(){
-    field.readOnly = true;
-    saveBtn.hidden = true;
+    if (field) { field.readOnly = true; saveBtn.hidden = true; }
+    options.forEach(b => b.disabled = true);
     msg.textContent = 'Voorspelling vastgelegd. Bekijk nu de simulatie en de uitleg: klopte je voorspelling?';
     msg.className = 'feedback ok';
     rest.forEach(r => r.hidden = false);
@@ -661,7 +719,15 @@ if (predictBox) {
         && withVowel >= 0.8 * words.length;
   }
  
-  saveBtn.addEventListener('click', () => {
+  // click form: mark the chosen option and remember it
+  options.forEach(btn => btn.addEventListener('click', () => {
+    btn.classList.add('picked');
+    try { localStorage.setItem(key, btn.dataset.value); } catch (e) { /* storage not available: no problem */ }
+    unlock();
+  }));
+ 
+  // write form: only a real sentence is accepted
+  if (saveBtn) saveBtn.addEventListener('click', () => {
     const text = field.value.trim();
     if (!looksLikeSentence(text)) {
       msg.textContent = 'Schrijf een echte, volledige zin: wat denk jij dat er gebeurt, en waarom?';
@@ -675,7 +741,11 @@ if (predictBox) {
   // already predicted before in this browser: show the old prediction and the rest of the step
   let saved = null;
   try { saved = localStorage.getItem(key); } catch (e) { /* storage not available */ }
-  if (saved) { field.value = saved; unlock(); }
+  if (saved) {
+    if (field) field.value = saved;
+    options.forEach(b => b.classList.toggle('picked', b.dataset.value === saved));
+    unlock();
+  }
   else rest.forEach(r => r.hidden = true);
 }
  
@@ -736,8 +806,9 @@ function restoreAnswer(q, answer){
     const canvas = q.querySelector('canvas.graph');
     const layout = drawGraph(canvas);
     const y = layout.A * Math.sin(2*Math.PI*answer.value/layout.T);
-    canvas.marker = { t: answer.value, y, ok: true };
+    canvas.marker = { t: answer.value, y, ok: true, measure: 'measure' in canvas.dataset };
     drawGraph(canvas, canvas.marker);
+    showMeasurement();
   }
   giveFeedback(q, true, answer.text);
 }
@@ -749,7 +820,7 @@ const nextLink = document.querySelector('.nav .btn.primary');
 const nextHint = document.createElement('p');            // short message, only shown when the student clicks the locked button
 nextHint.className = 'nav-hint';
 nextHint.hidden = true;
-nextHint.textContent = 'Los eerst alle oefeningen juist op om naar de volgende stap te gaan.';
+nextHint.textContent = 'Los eerst alle oefeningen juist op om naar de volgende stap te gaan. Een extra oefening mag je overslaan.';
 
 if (nextLink && questions.length) {
   document.querySelector('.nav').after(nextHint);

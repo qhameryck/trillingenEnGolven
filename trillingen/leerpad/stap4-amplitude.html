@@ -23,12 +23,15 @@
   <!-- 1. Example / predict -->
   <section class="block">
     <h2>Denk eerst na</h2>
-    <p>Tot nu toe trok je het blokje een eindje naar beneden en liet je het los. Stel dat je het blokje nu <b>veel verder</b> naar beneden trekt voor je het loslaat. Het blokje gaat dan verder op en neer.</p>
-    <p class="predict">Voorspel: wat verandert er aan de grafiek als je het blokje verder uittrekt? En duurt één keer op en neer dan langer, korter of even lang?</p>
+    <p>Je trekt het blokje een beetje naar beneden en laat het los. Daarna doe je dat opnieuw, maar nu trek je het <b>verder</b> naar beneden.</p>
+    <p class="predict">Voorspel: komt het blokje de tweede keer minder hoog, even hoog of hoger dan de eerste keer?</p>
     <div class="predict-answer">
-      <label for="voorspelling">Schrijf je voorspelling op (minstens één volledige zin):</label>
-      <textarea id="voorspelling" rows="3" placeholder="Ik denk dat de grafiek..."></textarea>
-      <button type="button" class="primary">Leg mijn voorspelling vast</button>
+      <p>Klik op je voorspelling. Ze hoeft nog niet juist te zijn.</p>
+      <div class="options">
+        <button type="button" data-value="a">Minder hoog</button>
+        <button type="button" data-value="b">Even hoog</button>
+        <button type="button" data-value="c">Hoger</button>
+      </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
   </section>
@@ -36,7 +39,7 @@
   <!-- 2. Mini interaction -->
   <section class="block">
     <h2>Probeer het zelf</h2>
-    <p class="look">Klopt je voorspelling? Schuif de schuifregelaar eerst helemaal naar links en daarna helemaal naar rechts: zo trek je het blokje minder ver of verder uit. Kijk naar twee dingen: hoe <b>hoog</b> de toppen komen, en of de toppen nog op de <b>grijze stippellijntjes</b> vallen.</p>
+    <p class="look">Klopt je voorspelling? Schuif de schuifregelaar helemaal naar links en dan naar rechts: zo trek je het blokje minder ver of verder uit. Hoe <b>hoog</b> komen de toppen? En vallen ze nog op de <b>grijze stippellijntjes</b>?</p>
     <div class="stage"><canvas class="mini" data-highlight="amplitude toppen" data-a="5" data-t="2" aria-label="Massa aan een veer met de grootste uitwijking aangeduid op de grafiek"></canvas></div>
     <div class="ctl">
       <label for="sA">Grootste uitwijking <output id="oA">0,050 m</output></label>
@@ -47,8 +50,8 @@
     </div>
     <div class="explain">
       <h3>Uitleg</h3>
-      <p>Een grotere beweging zie je in de grafiek als <b>hogere toppen en diepere dalen</b>. De afstand van de evenwichtslijn (y = 0 m) tot een top is de <b>grootste uitwijking</b>: de groene stippellijnen +A en −A. Die grootste uitwijking krijgt een eigen naam: de <b>amplitude A</b>.</p>
-      <p>Wat <b>niet</b> verandert: de toppen vallen nog altijd op de stippellijntjes, dus op dezelfde tijdstippen. Eén keer op en neer duurt dus even lang. Veel mensen denken dat een grotere beweging langer duurt. Maar als je het blokje verder uittrekt, trekt de veer ook <b>harder</b> terug. Het blokje legt een langere weg af, maar gaat ook sneller. Dat compenseert elkaar precies.</p>
+      <p>Trek je verder, dan worden de toppen <b>hoger</b> en de dalen <b>dieper</b>. De afstand van de evenwichtslijn (y = 0 m) tot een top is de <b>grootste uitwijking</b>. Die krijgt een eigen naam: de <b>amplitude A</b> (de groene stippellijnen +A en −A).</p>
+      <p>De toppen vallen nog altijd op de grijze stippellijntjes. Eén keer op en neer duurt dus <b>even lang</b>.</p>
     </div>
   </section>
 
@@ -61,37 +64,20 @@
       <span data-part="y">y(t)</span> = <span data-part="A">A</span> · <span data-part="sin">sin</span>(<span data-part="w">2π · <span data-part="t">t</span> / <span data-part="T">T</span></span>)
     </p>
 
-    <p>De <b>amplitude A</b> is de <b>grootste uitwijking</b>: hoe ver het voorwerp maximaal van de evenwichtsstand gaat.</p>
+    <p>De <b>amplitude A</b> is de <b>grootste uitwijking</b>: hoe ver het voorwerp maximaal van de evenwichtsstand gaat. De uitwijking y verandert voortdurend, maar de amplitude A blijft gelijk zolang er geen wrijving is.</p>
+    <p>De amplitude is <b>altijd een positief getal</b> (A &gt; 0). De uitwijking y kan wel negatief zijn: in een dal is y = −A.</p>
     <p>Symbool: <b>A</b> · eenheid: <b>m</b></p>
     <p class="warning">Let op: je meet de amplitude <b>vanaf de evenwichtsstand</b>, niet van uiterst links tot uiterst rechts (of van dal tot top). Dat is 2·A.</p>
   </section>
 
-  <!-- Misconceptions (after the definition, before the exercises): one .misc-item per wrong idea -->
+  <!-- Misconception (after the definition, before the exercises) -->
   <section class="block misconception">
-    <h2>Veelgemaakte denkfouten <span class="badge-misc">Misconcepties</span></h2>
-    <p>Lees elke bewering. Denk eerst zelf na of ze klopt, en klik dan om te controleren.</p>
-
-    <div class="misc-item">
-      <p class="claim">"De amplitude is de afstand van het hoogste tot het laagste punt."</p>
-      <details>
-        <summary>Klopt dit? Kijk in de simulatie hierboven waar de groene stippellijnen +A en −A liggen.</summary>
-        <p><b>Nee.</b> De amplitude meet je <b>vanaf de evenwichtsstand</b> tot het hoogste (of laagste) punt. Van het hoogste tot het laagste punt is twee keer de amplitude: 2·A.</p>
-      </details>
-    </div>
-
+    <h2>Veelgemaakte denkfout <span class="badge-misc">Misconceptie</span></h2>
     <div class="misc-item">
       <p class="claim">"Hoe groter de amplitude, hoe langer één trilling duurt."</p>
       <details>
         <summary>Klopt dit? Schuif de amplitude en kijk of de toppen nog op de grijze stippellijntjes vallen.</summary>
-        <p><b>Nee.</b> De toppen blijven op dezelfde tijdstippen vallen. Het blokje legt een langere weg af, maar gaat ook sneller, want de veer trekt harder terug. Eén trilling duurt dus even lang.</p>
-      </details>
-    </div>
-
-    <div class="misc-item">
-      <p class="claim">"De amplitude verandert voortdurend, want het blokje beweegt."</p>
-      <details>
-        <summary>Klopt dit? Kijk naar de groene stippellijnen terwijl het blokje beweegt.</summary>
-        <p><b>Nee.</b> De <b>uitwijking</b> y verandert voortdurend. De <b>amplitude</b> A is de grootste uitwijking, en die blijft hetzelfde zolang er geen wrijving is.</p>
+        <p><b>Nee.</b> De toppen blijven op dezelfde tijdstippen vallen. Het blokje legt een langere weg af, maar gaat ook sneller, want de terugroepende kracht is groter. Eén trilling duurt dus even lang.</p>
       </details>
     </div>
   </section>
@@ -100,18 +86,22 @@
   <section class="block">
     <h2>Oefen</h2>
 
-    <div class="question" data-type="choice" data-correct="b">
+    <div class="question" data-type="number" data-answer="3" data-tolerance="0.01"
+         data-mistake="6" data-mistake-feedback="Niet juist. 6 m is de afstand van uiterst links tot uiterst rechts. De amplitude meet je vanaf de evenwichtsstand."
+         data-negative-feedback="Niet juist. De amplitude A is altijd positief. Enkel de uitwijking y kan negatief zijn."
+         data-wrong-feedback="Niet juist. Hoe ver gaat het schip maximaal van de evenwichtsstand?"
+         data-right-feedback="Juist! Je meet vanaf de evenwichtsstand tot het verste punt: 3 m.">
       <p class="q">1. Het schommelschip zwaait 3 m naar links en 3 m naar rechts van de evenwichtsstand. Hoe groot is de amplitude?</p>
-      <div class="options">
-        <button type="button" data-value="a" data-feedback="Niet juist. 1,5 m is de helft van de amplitude.">1,5 m</button>
-        <button type="button" data-value="b" data-feedback="Juist! Je meet vanaf de evenwichtsstand tot het verste punt: 3 m.">3 m</button>
-        <button type="button" data-value="c" data-feedback="Niet juist. 6 m is de afstand van uiterst links tot uiterst rechts. De amplitude meet je vanaf de evenwichtsstand.">6 m</button>
+      <div class="answer">
+        <label>A = <input type="text" inputmode="decimal" aria-label="A"> m</label>
+        <button type="button" class="check">Controleer</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
 
     <div class="question" data-type="number" data-answer="0.05" data-tolerance="0.003"
-         data-mistake="0.10" data-mistake-feedback="Je meet van dal tot top. Dat is 2·A. Meet vanaf de evenwichtslijn (y = 0).">
+         data-mistake="0.10" data-mistake-feedback="Je meet van dal tot top. Dat is 2·A. Meet vanaf de evenwichtslijn (y = 0)."
+         data-negative-feedback="Niet juist. De amplitude A is altijd positief. Enkel de uitwijking y kan negatief zijn.">
       <p class="q">2. Lees de amplitude af op de grafiek.</p>
       <canvas class="graph" data-a="5" data-t="2"></canvas>
       <div class="answer">

@@ -23,12 +23,15 @@
   <!-- 1. Example / predict -->
   <section class="block">
     <h2>Denk eerst na</h2>
-    <p>Het blokje, met massa m, op de veer gaat telkens op en neer. Op elk moment zit het blokje ergens: <b>boven</b> of <b>onder</b> de plaats waar hij in rust hing, of er net voorbij.</p>
+    <p>Het blokje gaat op en neer. Op elk moment zit het ergens <b>boven</b> of <b>onder</b> de plaats waar het in rust hing.</p>
     <p class="predict">Voorspel: hoe kan je met één getal zeggen waar het blokje op een bepaald moment is?</p>
     <div class="predict-answer">
-      <label for="voorspelling">Schrijf je voorspelling op (minstens één volledige zin):</label>
-      <textarea id="voorspelling" rows="3" placeholder="Ik denk dat een getal doorheen de tijd..."></textarea>
-      <button type="button" class="primary">Leg mijn voorspelling vast</button>
+      <p>Klik op je voorspelling. Ze hoeft nog niet juist te zijn.</p>
+      <div class="options">
+        <button type="button" data-value="a">Met de afstand die het blokje al heeft afgelegd</button>
+        <button type="button" data-value="b">Met de afstand tot de plaats waar het in rust hing</button>
+        <button type="button" data-value="c">Met de tijd sinds het loslaten</button>
+      </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
   </section>
@@ -43,9 +46,8 @@
     </div>
     <div class="explain">
       <h3>Uitleg</h3>
-      <p>Om met één getal te zeggen waar het blokje is, meten we vanaf een vast punt: de <b>evenwichtsstand</b>. Dat getal is de <b>uitwijking y</b>: de donkere pijl van de evenwichtsstand naar het blokje.</p>
-      <p><b>Boven de evenwichtsstand</b> is y <b>positief</b>, bv. y = +0,04 m. <b>Eronder</b> is y <b>negatief</b>, bv. y = −0,04 m. Het teken vertelt dus aan welke kant het blokje zit, het getal hoe ver.</p>
-      <p>Het blokje beweegt, dus y verandert voortdurend. De grafiek tekent y op elk tijdstip t: zo ontstaat de golvende lijn. Die lijn is <b>niet</b> de weg die het blokje aflegt; het blokje gaat gewoon op en neer.</p>
+      <p>De donkere pijl begint in de <b>evenwichtsstand</b> en eindigt bij het blokje: dat is de <b>uitwijking y</b>. Het getal zegt hoe ver het blokje zit, het teken aan welke kant, bv. y = +0,04 m (erboven) of y = −0,04 m (eronder).</p>
+      <p>De grafiek tekent y op elk tijdstip t. Zo ontstaat de golvende lijn.</p>
     </div>
 
   </section>
@@ -59,40 +61,22 @@
       <span data-part="y">y(t)</span> = <span data-part="A">A</span> · <span data-part="sin">sin</span>(<span data-part="w">2π · <span data-part="t">t</span> / <span data-part="T">T</span></span>)
     </p>
 
-    <p>De <b>uitwijking y</b> is de afstand van het voorwerp tot de evenwichtsstand <b>op één bepaald moment</b>.</p>
-    <p>Boven de evenwichtsstand is y <b>positief</b>, eronder <b>negatief</b>. Omdat het voorwerp beweegt, verandert y voortdurend: daarom schrijven we y(t).</p>
+    <p>De <b>uitwijking y</b> zegt waar het voorwerp zit <b>ten opzichte van de evenwichtsstand</b>, op één bepaald moment: hoe ver, en aan welke kant. Het is dus niet de weg die het voorwerp al heeft afgelegd.</p>
+    <p>Boven de evenwichtsstand is y <b>positief</b>, eronder <b>negatief</b>. Het teken zegt dus <b>waar</b> het voorwerp is, niet in welke richting het beweegt. Omdat het voorwerp beweegt, verandert y voortdurend: daarom schrijven we y(t).</p>
     <p>De <b>t</b> in de formule (met stippellijn) is het <b>tijdstip</b>. Kies je een tijdstip t, dan geeft de formule de uitwijking y op dat moment.</p>
     <p>Symbool: <b>y</b> · eenheid: <b>m</b></p>
     <p>Symbool: <b>t</b> · eenheid: <b>s</b></p>
-        <p class="warning">De uitwijking is niet altijd een afstand. Bij een slinger of schommel kijk je naar de <b>hoek θ</b> met de verticale evenwichtslijn. Dan wordt de formule θ(t) = θ<sub>max</sub> · sin(2π · t / T), met θ in <b>graden</b> of <b>radialen</b>.</p>
+        <p class="warning">De uitwijking druk je niet altijd uit in meter. Bij een slinger of schommel kijk je naar de <b>hoek θ</b> met de verticale evenwichtslijn. Bij kleine hoeken (tot ongeveer 15°) wordt de formule dan θ(t) = θ<sub>max</sub> · sin(2π · t / T), met θ in <b>graden</b> of <b>radialen</b>.</p>
   </section>
 
-  <!-- Misconceptions (after the definition, before the exercises): one .misc-item per wrong idea -->
+  <!-- Misconception (after the definition, before the exercises) -->
   <section class="block misconception">
-    <h2>Veelgemaakte denkfouten <span class="badge-misc">Misconcepties</span></h2>
-    <p>Lees elke bewering. Denk eerst zelf na of ze klopt, en klik dan om te controleren.</p>
-
+    <h2>Veelgemaakte denkfout <span class="badge-misc">Misconceptie</span></h2>
     <div class="misc-item">
       <p class="claim">"De golvende lijn in de grafiek is de weg die het blokje aflegt."</p>
       <details>
         <summary>Klopt dit? Kijk in de simulatie hierboven hoe het blokje zelf beweegt.</summary>
         <p><b>Nee.</b> Het blokje gaat gewoon recht <b>op en neer</b>. De grafiek zet de uitwijking y uit tegen de <b>tijd</b> t: naar rechts in de grafiek betekent "later", niet "opzij".</p>
-      </details>
-    </div>
-
-    <div class="misc-item">
-      <p class="claim">"De uitwijking is de afstand die het blokje al heeft afgelegd."</p>
-      <details>
-        <summary>Klopt dit? Denk aan het blokje na één volledige trilling.</summary>
-        <p><b>Nee.</b> De uitwijking is de afstand tot de evenwichtsstand <b>op dat moment</b>. Na één volledige trilling heeft het blokje een hele weg afgelegd, maar is de uitwijking weer dezelfde als bij de start.</p>
-      </details>
-    </div>
-
-    <div class="misc-item">
-      <p class="claim">"Een negatieve uitwijking betekent dat het blokje naar beneden beweegt."</p>
-      <details>
-        <summary>Klopt dit? Kijk naar het blokje net nadat het in zijn laagste punt omkeert.</summary>
-        <p><b>Nee.</b> Het teken zegt <b>waar</b> het blokje is, niet in welke richting het beweegt. Net na het laagste punt zit het blokje onder de evenwichtsstand (y is negatief), maar het beweegt al <b>omhoog</b>.</p>
       </details>
     </div>
   </section>
@@ -101,12 +85,14 @@
   <section class="block">
     <h2>Oefen</h2>
 
-    <div class="question" data-type="choice" data-correct="b">
+    <div class="question" data-type="number" data-answer="-0.03" data-tolerance="0.001"
+         data-mistake="0.03" data-mistake-feedback="Bijna, het getal klopt. Welk teken heeft de uitwijking onder de evenwichtslijn?"
+         data-wrong-feedback="Niet juist. Hoe ver hangt het blokje van de evenwichtsstand? En welk teken heeft de uitwijking onder de evenwichtslijn?"
+         data-right-feedback="Juist! 0,03 m van de evenwichtsstand, en eronder, dus negatief.">
       <p class="q">1. Het blokje hangt 0,03 m <b>onder</b> de evenwichtsstand. Wat is de uitwijking?</p>
-      <div class="options">
-        <button type="button" data-value="a" data-feedback="Niet juist. Onder de evenwichtsstand is de uitwijking negatief.">+0,03 m</button>
-        <button type="button" data-value="b" data-feedback="Juist! 0,03 m van de evenwichtsstand, en eronder, dus negatief.">−0,03 m</button>
-        <button type="button" data-value="c" data-feedback="Niet juist. De uitwijking is 0 enkel in de evenwichtsstand zelf.">0 m</button>
+      <div class="answer">
+        <label>y = <input type="text" aria-label="y"> m</label>
+        <button type="button" class="check">Controleer</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
@@ -116,7 +102,7 @@
       <p class="q">2. Lees de uitwijking af op t = 3 s.</p>
       <canvas class="graph" data-a="5" data-t="4"></canvas>
       <div class="answer">
-        <label>y = <input type="text" inputmode="decimal" aria-label="y"> m</label>
+        <label>y = <input type="text" aria-label="y"> m</label>
         <button type="button" class="check">Controleer</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
@@ -132,8 +118,8 @@
       <p class="q">4. Het blokje start in de evenwichtsstand. Wat is de uitwijking na precies één volledige trilling?</p>
       <div class="options">
         <button type="button" data-value="a" data-feedback="Juist! Na één volledige trilling is het voorwerp terug waar het begon.">0 m, weer in de evenwichtsstand</button>
-        <button type="button" data-value="b" data-feedback="Niet juist. Dat is de afgelegde weg van top tot dal, niet de uitwijking.">Twee keer de amplitude</button>
-        <button type="button" data-value="c" data-feedback="Niet juist. Dat is de totale afgelegde weg tijdens één trilling. De uitwijking is de afstand tot de evenwichtsstand.">Vier keer de amplitude</button>
+        <button type="button" data-value="b" data-feedback="Niet juist. Dat is hoe ver top en dal uit elkaar liggen. De uitwijking zegt waar het voorwerp zit ten opzichte van de evenwichtsstand.">De afstand van top tot dal</button>
+        <button type="button" data-value="c" data-feedback="Niet juist. Dat is de totale afgelegde weg tijdens één trilling. De uitwijking zegt waar het voorwerp zit ten opzichte van de evenwichtsstand.">De hele weg die het blokje heeft afgelegd</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
     </div>

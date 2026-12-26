@@ -24,11 +24,14 @@
   <section class="block">
     <h2>Denk eerst na</h2>
     <p>Als je een schommel loslaat en niemand duwt nog, komt hij na een tijd tot rust. Een massa aan een veer komt uiteindelijk ook stil te hangen.</p>
-    <p class="predict">Voorspel: waar komt het voorwerp tot rust? Bovenaan, onderaan of ergens in het midden?</p>
+    <p class="predict">Voorspel: waar komt het voorwerp tot rust?</p>
     <div class="predict-answer">
-      <label for="voorspelling">Schrijf je voorspelling op (minstens één volledige zin):</label>
-      <textarea id="voorspelling" rows="3" placeholder="Ik denk dat het voorwerp tot rust komt..."></textarea>
-      <button type="button" class="primary">Leg mijn voorspelling vast</button>
+      <p>Klik op je voorspelling. Ze hoeft nog niet juist te zijn.</p>
+      <div class="options">
+        <button type="button" data-value="a">Bovenaan</button>
+        <button type="button" data-value="b">Onderaan</button>
+        <button type="button" data-value="c">Ergens in het midden</button>
+      </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
   </section>
@@ -45,31 +48,19 @@
   <!-- 3. Definition -->
   <section class="block definition">
     <h2>Wat is de evenwichtsstand?</h2>
-    <p>De <b>evenwichtsstand</b> is de plaats waar het voorwerp, wanneer het voorwerp in <b>rust</b> is, blijft hangen. Daar is de terugroepende kracht 0 newton en is er <b>geen uitwijking</b>.</p>
+    <p>De <b>evenwichtsstand</b> is de plaats waar het voorwerp, wanneer het voorwerp in <b>rust</b> is, blijft hangen. Daar is de terugroepende kracht <b>0 newton</b>: de veer trekt even hard omhoog als de zwaartekracht omlaag.</p>
     <p>Op een grafiek kunnen we dit voorstellen met een evenwichtslijn. In bovenstaande voorbeeld is dit de horizontale lijn op y= 0 m. De trilling gebeurt symmetrisch rond die lijn, evenveel erboven als eronder.</p>
-    <p class="warning">De evenwichtslijn hoeft niet noodzakelijk op y= 0 m te liggen. Maar ze ligt wel altijd op de symmetrie-as van de trillingsgrafiek. (zie oefenvraag 1)</p>
+    <p class="warning">In de simulatie meten we <b>vanaf de evenwichtsstand</b>, dus ligt de evenwichtslijn op y = 0 m. Meet je de <b>hoogte boven de grond</b>, dan ligt ze niet op 0 m (zie oefenvraag 1). Ze ligt wel altijd op de symmetrie-as van de trillingsgrafiek.</p>
   </section>
 
-  <!-- Misconceptions (after the definition, before the exercises): one .misc-item per wrong idea -->
+  <!-- Misconception (after the definition, before the exercises) -->
   <section class="block misconception">
-    <h2>Veelgemaakte denkfouten <span class="badge-misc">Misconcepties</span></h2>
-    <p>Lees elke bewering. Denk eerst zelf na of ze klopt, en klik dan om te controleren.</p>
-
-    <div class="misc-item">
-      <p class="claim">"De evenwichtsstand is het laagste punt van de beweging."</p>
-      <details>
-        <summary>Klopt dit? Kijk in de simulatie hierboven hoe ver het blokje onder en boven de evenwichtsstand gaat.</summary>
-        <p><b>Nee.</b> Het laagste punt is de plaats waar het blokje omkeert. De evenwichtsstand ligt precies <b>in het midden</b>: het blokje gaat er evenver boven als onder.</p>
-        <p>Het is de plaats waar het blokje zou blijven hangen als het in rust is.</p>
-      </details>
-    </div>
-
+    <h2>Veelgemaakte denkfout <span class="badge-misc">Misconceptie</span></h2>
     <div class="misc-item">
       <p class="claim">"In de evenwichtsstand staat het blokje altijd stil."</p>
       <details>
         <summary>Klopt dit? Kijk wat het blokje doet als het door de evenwichtsstand gaat.</summary>
-        <p><b>Nee.</b> Alleen als het blokje <b>in rust</b> is, hangt het daar stil. Tijdens de trilling gaat het blokje er net het <b>snelst</b> doorheen.</p>
-        <p>Bij elke trilling komt het blokje twee keer door de evenwichtsstand: één keer op weg naar beneden en één keer op weg naar boven.</p>
+        <p><b>Nee.</b> Alleen als het blokje <b>in rust</b> is, hangt het daar stil. Tijdens de trilling gaat het er net het <b>snelst</b> doorheen.</p>
       </details>
     </div>
   </section>
@@ -78,12 +69,14 @@
   <section class="block">
     <h2>Oefen</h2>
 
-    <div class="question" data-type="choice" data-correct="b">
-      <p class="q">1. Een massa gaat op en neer tussen 0,20 m en 0,30 m boven de grond. Waar ligt de evenwichtsstand?</p>
-      <div class="options">
-        <button type="button" data-value="a" data-feedback="Niet juist. Dat is het laagste punt. De evenwichtsstand ligt in het midden van de beweging.">0,20 m</button>
-        <button type="button" data-value="b" data-feedback="Juist! De massa gaat evenver boven als onder de evenwichtsstand: 0,05 m.">0,25 m</button>
-        <button type="button" data-value="c" data-feedback="Niet juist. Dat is het hoogste punt. De evenwichtsstand ligt in het midden van de beweging.">0,30 m</button>
+    <div class="question" data-type="number" data-answer="0.25" data-tolerance="0.001"
+         data-mistake="0" data-mistake-feedback="Niet juist. In de simulatie ligt de evenwichtsstand op 0 m, maar hier meet je de hoogte boven de grond. Welke hoogte ligt in het midden van de beweging?"
+         data-wrong-feedback="Niet juist. De evenwichtsstand ligt in het midden van de beweging. Welke hoogte ligt midden tussen het laagste en het hoogste punt?"
+         data-right-feedback="Juist! De massa gaat even ver boven als onder de evenwichtsstand: 0,05 m.">
+      <p class="q">1. Een massa gaat op en neer tussen 0,20 m en 0,30 m boven de grond. Op welke hoogte ligt de evenwichtsstand?</p>
+      <div class="answer">
+        <label>hoogte = <input type="text" inputmode="decimal" aria-label="hoogte"> m</label>
+        <button type="button" class="check">Controleer</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
@@ -105,12 +98,12 @@
       <p class="feedback" aria-live="polite"></p>
     </div>
 
-    <div class="question" data-type="choice" data-correct="a">
-      <p class="q">4. Wat is de uitwijking in de evenwichtsstand?</p>
+    <div class="question" data-extra data-type="choice" data-correct="a">
+      <p class="q">4. In de simulatie hangt het blokje in de evenwichtsstand. Welke waarde lees je af op de y-as? <span class="badge-extra">Extra</span></p>
       <div class="options">
-        <button type="button" data-value="a" data-feedback="Juist! De uitwijking meet je vanaf de evenwichtsstand, dus daar is ze 0 m.">0</button>
-        <button type="button" data-value="b" data-feedback="Niet juist. Bij de amplitude is het voorwerp het verst van de evenwichtsstand.">Gelijk aan de amplitude</button>
-        <button type="button" data-value="c" data-feedback="Niet juist. Voor elke trilling is de uitwijking 0 in de evenwichtsstand, want je meet vanaf daar.">Dat hangt af van de veer</button>
+        <button type="button" data-value="a" data-feedback="Juist! We meten y vanaf de evenwichtsstand, dus daar is y = 0 m.">0 m</button>
+        <button type="button" data-value="b" data-feedback="Niet juist. In een top is het blokje net het verst van de evenwichtsstand.">De waarde bij een top</button>
+        <button type="button" data-value="c" data-feedback="Niet juist. We meten y altijd vanaf de evenwichtsstand, welke veer je ook neemt.">Dat hangt af van de veer</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
@@ -121,20 +114,18 @@
   <!-- 4. Extension: damping (optional) -->
   <section class="block extra-note">
     <h2>Waarom stopt een echte trilling? <span class="badge-extra">Uitbreiding</span></h2>
-    <p>Je weet nu dat het blokje <b>in rust</b> in de evenwichtsstand blijft hangen. Maar in de simulatie hierboven komt het nooit tot rust: het blijft eeuwig op en neer gaan. Een echte veer stopt na een tijdje wel. Hoe komt dat?</p>
-    <p class="look">Zet de wrijving aan, trek het blokje omlaag en laat los. Wat gebeurt er met de uitwijking? En waar komt het blokje uiteindelijk tot rust?</p>
+    <p><b>Dit is een uitbreiding.</b> Je hebt ze niet nodig voor de eindcheck. In de simulatie hierboven blijft het blokje eeuwig op en neer gaan. Een echte veer stopt na een tijdje. Hoe komt dat?</p>
+    <p class="look">Zet de wrijving aan, trek het blokje omlaag en laat los. Hoe ver gaat het blokje telkens nog? En waar komt het blokje uiteindelijk tot rust?</p>
     <div class="stage"><canvas class="mini" data-highlight="evenwicht" data-drag data-t="2" aria-label="Massa aan een veer, met of zonder wrijving"></canvas></div>
     <div class="buttons">
       <button id="damp" type="button">Wrijving: uit</button>
     </div>
     <div class="explain">
       <h3>Uitleg</h3>
-      <p>In het echt is er altijd <b>wrijving</b>: de luchtweerstand op het blokje en wrijving in de veer zelf. Die wrijvingskracht werkt de beweging altijd tegen.</p>
-      <p>Daardoor gaat er bij elke trilling een beetje energie verloren. De uitwijkingen worden steeds kleiner: we spreken van een <b>gedempte trilling</b>.</p>
-      <p>Uiteindelijk komt het blokje tot rust in de <b>evenwichtsstand</b>, de enige plaats waar de terugroepende kracht 0 N is. Daarom heet die plaats ook zo.</p>
-      <p>Binnen dit leerpad werken we verder zonder wrijving, zoals in de eerste simulatie. Dit heet een <b>ongedempte trilling</b>.</p>
+      <p>In het echt is er altijd <b>wrijving</b>, bv. luchtweerstand. Die werkt de beweging tegen, waardoor er bij elke trilling een beetje energie verloren gaat. Het blokje gaat telkens minder ver: een <b>gedempte trilling</b>.</p>
+      <p>Het blokje komt tot rust in de <b>evenwichtsstand</b>, de enige plaats waar de terugroepende kracht 0 N is.</p>
     </div>
-    <p>In de oefeningen en de volgende stappen werken we verder zonder wrijving, zoals in de eerste simulatie.</p>
+    <p>In de volgende stappen werken we verder zonder wrijving: een <b>ongedempte trilling</b>.</p>
   </section>
 
   <!-- 5. Previous / next -->

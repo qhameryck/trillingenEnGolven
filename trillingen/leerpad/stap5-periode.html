@@ -23,11 +23,11 @@
   <!-- 1. Example / predict -->
   <section class="block">
     <h2>Denk eerst na</h2>
-    <p>Je hebt gezien dat het blokje steeds dezelfde beweging herhaalt: vanuit de hoogste stand zakt het naar de laagste stand en komt het weer terug naar boven. Daarna begint dezelfde beweging opnieuw. Hang je een ander blokje aan een andere veer, dan kan die beweging <b>trager</b> of <b>sneller</b> verlopen.</p>
-    <p class="predict">Voorspel: waar zie je op de grafiek hoe lang één keer op en neer duurt? En hoe ziet de grafiek eruit als het blokje sneller op en neer gaat?</p>
+    <p>Het blokje herhaalt steeds dezelfde beweging: van de hoogste stand naar de laagste en weer terug. Hang je een ander blokje aan een andere veer, dan kan dat <b>trager</b> of <b>sneller</b> gaan.</p>
+    <p class="predict">Voorspel: hoe verandert de grafiek als het blokje sneller op en neer gaat?</p>
     <div class="predict-answer">
       <label for="voorspelling">Schrijf je voorspelling op (minstens één volledige zin):</label>
-      <textarea id="voorspelling" rows="3" placeholder="Ik denk dat je op de grafiek..."></textarea>
+      <textarea id="voorspelling" rows="3" placeholder="Ik denk dat de grafiek..."></textarea>
       <button type="button" class="primary">Leg mijn voorspelling vast</button>
       <p class="feedback" aria-live="polite"></p>
     </div>
@@ -36,7 +36,7 @@
   <!-- 2. Mini interaction -->
   <section class="block">
     <h2>Probeer het zelf</h2>
-    <p class="look">Klopt je voorspelling? Volg het blokje van zijn hoogste stand tot het daar weer is, en kijk tegelijk naar de grafiek. Schuif daarna de periode naar links en naar rechts: wat gebeurt er met de afstand tussen de grijze stippellijntjes aan de toppen?</p>
+    <p class="look">Klopt je voorspelling? Volg het blokje van zijn hoogste stand tot het daar weer is, en kijk tegelijk naar de grafiek. Schuif daarna aan de periode: wat gebeurt er met de afstand tussen de grijze stippellijntjes?</p>
     <div class="stage"><canvas class="mini" data-highlight="periode toppen" data-a="5" data-t="2" aria-label="Massa aan een veer met de periode aangeduid tussen twee toppen"></canvas></div>
     <div class="ctl">
       <label for="sT">Periode T <output id="oT">2,0 s</output></label>
@@ -47,8 +47,8 @@
     </div>
     <div class="explain">
       <h3>Uitleg</h3>
-      <p>Telkens als het blokje in zijn hoogste stand is, tekent de grafiek een <b>top</b>. Eén keer op en neer is dus het stuk grafiek van <b>een top tot de volgende top</b>. De tijd daartussen lees je af op de tijdas: dat is de <b>periode T</b>, de groene pijl.</p>
-      <p>Gaat het blokje sneller op en neer, dan liggen de toppen <b>dichter bij elkaar</b>: T is kleiner. Gaat het trager, dan liggen ze verder uit elkaar: T is groter. De toppen worden daarbij niet hoger of lager.</p>
+      <p>Telkens als het blokje in zijn hoogste stand is, tekent de grafiek een <b>top</b>. De tijd van een top tot de volgende top is de <b>periode T</b>: de groene pijl.</p>
+      <p>Gaat het blokje sneller, dan liggen de toppen <b>dichter bij elkaar</b> en is T kleiner. Gaat het trager, dan is T groter. De toppen worden niet hoger of lager.</p>
     </div>
   </section>
 
@@ -67,25 +67,14 @@
     <p class="warning">Let op: van een top tot het volgende dal is maar een <b>halve</b> trilling (T/2).</p>
   </section>
 
-  <!-- Misconceptions (after the definition, before the exercises): one .misc-item per wrong idea -->
+  <!-- Misconception (after the definition, before the exercises) -->
   <section class="block misconception">
-    <h2>Veelgemaakte denkfouten <span class="badge-misc">Misconcepties</span></h2>
-    <p>Lees elke bewering. Denk eerst zelf na of ze klopt, en klik dan om te controleren.</p>
-
-    <div class="misc-item">
-      <p class="claim">"Van een top tot het volgende dal is één periode."</p>
-      <details>
-        <summary>Klopt dit? Kijk in de simulatie hierboven waar het blokje is als de grafiek in een dal zit.</summary>
-        <p><b>Nee.</b> In het dal is het blokje in zijn laagste punt: het is maar <b>halfweg</b>. Het moet nog terug naar boven. Van top tot dal is dus een halve periode (T/2).</p>
-      </details>
-    </div>
-
+    <h2>Veelgemaakte denkfout <span class="badge-misc">Misconceptie</span></h2>
     <div class="misc-item">
       <p class="claim">"De periode is de tijd tussen twee keer door de evenwichtsstand."</p>
       <details>
         <summary>Klopt dit? Kijk in welke richting het blokje beweegt telkens als het door de evenwichtsstand gaat.</summary>
-        <p><b>Nee, niet zomaar.</b> Bij de eerstvolgende doorgang gaat het blokje de andere kant op: dat is maar een halve trilling.</p>
-        <p>Meet je tussen twee doorgangen waarbij het blokje <b>in dezelfde richting</b> beweegt (bv. telkens naar boven), dan heb je wel één periode.</p>
+        <p><b>Nee.</b> Bij de eerstvolgende doorgang beweegt het blokje de andere kant op: dat is maar een <b>halve</b> trilling. Pas als het weer <b>in dezelfde richting</b> door de evenwichtsstand gaat, is er één periode voorbij.</p>
       </details>
     </div>
   </section>
@@ -105,12 +94,14 @@
       <p class="feedback" aria-live="polite"></p>
     </div>
 
-    <div class="question" data-type="choice" data-correct="c">
+    <div class="question" data-type="number" data-answer="1.6" data-tolerance="0.01"
+         data-mistake="0.8" data-mistake-feedback="Niet juist. Van top tot dal is maar een halve trilling. Hoe lang duurt een hele trilling?"
+         data-wrong-feedback="Niet juist. Van top tot dal is een halve trilling, dus T is groter dan 0,8 s. Hoeveel keer groter?"
+         data-right-feedback="Juist! Top tot dal is T/2, dus T = 2 · 0,8 s = 1,6 s.">
       <p class="q">2. Van een top tot het volgende dal duurt 0,8 s. Hoe groot is T?</p>
-      <div class="options">
-        <button type="button" data-value="a" data-feedback="Niet juist. Van top tot dal is een halve trilling, dus T is groter, niet kleiner.">0,4 s</button>
-        <button type="button" data-value="b" data-feedback="Niet juist. Van top tot dal is maar een halve trilling.">0,8 s</button>
-        <button type="button" data-value="c" data-feedback="Juist! Top tot dal is T/2, dus T = 2 · 0,8 s = 1,6 s.">1,6 s</button>
+      <div class="answer">
+        <label>T = <input type="text" inputmode="decimal" aria-label="T"> s</label>
+        <button type="button" class="check">Controleer</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
     </div>

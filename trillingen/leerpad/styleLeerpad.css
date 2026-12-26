@@ -535,6 +535,18 @@ button:focus-visible, .btn:focus-visible, input:focus-visible {
   align-self: flex-start;
 }
  
+/* Voorspelling met keuzeknoppen: de gekozen knop blijft oranje omrand */
+.predict-answer .options button:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+ 
+.predict-answer .options button.picked {
+  border-color: var(--mass);
+  box-shadow: inset 0 0 0 1px var(--mass);
+  color: var(--fg);
+}
+ 
 [hidden] {
   display: none !important;
 }
@@ -636,4 +648,24 @@ button.active {
   color: var(--muted);
   font-size: 0.95rem;
   margin: -40px 0 0;     /* dicht onder de knop, ondanks de grote ruimte tussen de blokken */
+}
+
+
+/* ---------- Meetgrafiek (eindcheck): formule met de gemeten waarde ---------- */
+
+canvas[data-measure] {
+  touch-action: pan-y;   /* met de vinger opzij slepen meet, op en neer slepen scrolt de pagina */
+}
+
+.measure-readout {
+  margin: 10px 0;
+  font-family: var(--mono);
+}
+
+.measure-readout p {
+  margin: 4px 0;
+}
+
+.measure-readout b {
+  color: var(--mass);
 }

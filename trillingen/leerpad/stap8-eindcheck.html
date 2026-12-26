@@ -43,26 +43,33 @@
   <!-- 4. Exercises -->
   <section class="block">
     <h2>Oefen</h2>
+    <p class="look">Tip: klik op de grafiek van vraag 1, of sleep erover. Je ziet dan de uitwijking y op dat tijdstip t. Met die waarden vind je ook A, T en f in vraag 2, 3 en 4.</p>
 
     <div class="question" data-type="click" data-target="zero">
       <p class="q">1. Klik op een moment waarop de gsm door de evenwichtsstand gaat.</p>
-      <canvas class="graph clickable" data-a="7" data-t="2.5"></canvas>
+      <canvas class="graph clickable" data-measure data-a="7.4" data-t="2.36"></canvas>
+      <div class="measure-readout" aria-live="polite"></div>
       <p class="feedback" aria-live="polite"></p>
     </div>
 
-    <div class="question" data-type="number" data-answer="7" data-tolerance="0.3"
-         data-mistake="14" data-mistake-feedback="Je meet van dal tot top. Dat is 2·A. Meet vanaf de evenwichtslijn.">
-      <p class="q">2. Lees de amplitude af.</p>
+    <div class="question" data-fills="A" data-type="number" data-answer="0.074" data-tolerance="0.002"
+         data-mistake="0.148" data-mistake-feedback="Je meet van dal tot top. Dat is 2·A. Meet vanaf de evenwichtslijn."
+         data-negative-feedback="Niet juist. De amplitude A is altijd positief: ze zegt hoe ver het voorwerp maximaal van de evenwichtsstand komt. Enkel de uitwijking y kan negatief zijn."
+         data-wrong-feedback="Niet juist. Klik in de grafiek van vraag 1 op een top. Hoe groot is y daar?"
+         data-right-feedback="Juist! In een top is y = 0,074 m, en dat is de amplitude.">
+      <p class="q">2. Bepaal de amplitude met de grafiek van vraag 1.</p>
       <div class="answer">
-        <label>A = <input type="text" inputmode="decimal" aria-label="A"> cm</label>
+        <label>A = <input type="text" inputmode="decimal" aria-label="A"> m</label>
         <button type="button" class="check">Controleer</button>
       </div>
       <p class="feedback" aria-live="polite"></p>
     </div>
 
-    <div class="question" data-type="number" data-answer="2.5" data-tolerance="0.2"
-         data-mistake="1.25" data-mistake-feedback="Dat is maar een halve trilling. Meet van top tot top, of tussen het 1ste en 3de snijpunt met de evenwichtslijn.">
-      <p class="q">3. Lees de periode af.</p>
+    <div class="question" data-fills="T" data-type="number" data-answer="2.36" data-tolerance="0.05"
+         data-mistake="1.18" data-mistake-feedback="Dat is maar een halve trilling. Meet van top tot top, of tussen het 1ste en 3de snijpunt met de evenwichtslijn."
+         data-wrong-feedback="Niet juist. Klik in de grafiek van vraag 1 op een top en daarna op de volgende top. Hoeveel tijd zit ertussen?"
+         data-right-feedback="Juist! Van de ene top tot de volgende duurt het 2,95 s − 0,59 s = 2,36 s.">
+      <p class="q">3. Bepaal de periode met de grafiek van vraag 1.</p>
       <div class="answer">
         <label>T = <input type="text" inputmode="decimal" aria-label="T"> s</label>
         <button type="button" class="check">Controleer</button>
@@ -70,9 +77,11 @@
       <p class="feedback" aria-live="polite"></p>
     </div>
 
-    <div class="question" data-type="number" data-answer="0.4" data-tolerance="0.04"
-         data-mistake="2.5" data-mistake-feedback="2,5 s is de periode. De frequentie is f = 1 / T.">
-      <p class="q">4. Bereken de frequentie.</p>
+    <div class="question" data-type="number" data-answer="0.424" data-tolerance="0.012"
+         data-mistake="2.36" data-mistake-feedback="Dat is de periode. De frequentie is f = 1 / T."
+         data-wrong-feedback="Niet juist. Gebruik f = 1 / T met de periode uit vraag 3."
+         data-right-feedback="Juist! f = 1 / T = 1 / 2,36 s = 0,42 Hz.">
+      <p class="q">4. Bereken de frequentie. Rond af op 2 cijfers na de komma.</p>
       <div class="answer">
         <label>f = <input type="text" inputmode="decimal" aria-label="f"> Hz</label>
         <button type="button" class="check">Controleer</button>
@@ -82,7 +91,7 @@
 
     <div class="question" data-type="click" data-target="min">
       <p class="q">5. Klik op een moment waarop de uitwijking −A is.</p>
-      <canvas class="graph clickable" data-a="7" data-t="2.5"></canvas>
+      <canvas class="graph clickable" data-a="7.4" data-t="2.36"></canvas>
       <p class="feedback" aria-live="polite"></p>
     </div>
 
